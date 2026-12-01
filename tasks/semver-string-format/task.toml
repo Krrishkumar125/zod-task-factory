@@ -17,11 +17,11 @@ language = "TypeScript"
 test_runner = "vitest"
 public_api = ["z.semver", "ZodString.semver", "zod/mini semver", "ZodSemVer"]
 tags = ["string-format", "regex", "json-schema", "zod-mini", "compiled-parser"]
-fail_to_pass_count = 95
+fail_to_pass_count = 106
 pass_to_pass_count = 7847
 generated_by = "taskfactory 0.1.0"
 blueprint_source = "catalog"
-blueprint_sha256 = "859335c1abce0c239387bfa7abd7a8206a3edd73d1c5145066136c2955cb780c"
+blueprint_sha256 = "b3783aecbff27f596a212c6e6cbb572c07e5610633f3b66f1eafe05cde0f58c6"
 
 [verifier]
 timeout_sec = 1800.0

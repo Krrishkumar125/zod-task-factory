@@ -17,11 +17,11 @@ language = "TypeScript"
 test_runner = "vitest"
 public_api = ["z.fromJSONSchema dependentRequired"]
 tags = ["json-schema", "interop", "cross-field", "round-trip", "behaviour-change"]
-fail_to_pass_count = 30
+fail_to_pass_count = 36
 pass_to_pass_count = 7847
 generated_by = "taskfactory 0.1.0"
 blueprint_source = "catalog"
-blueprint_sha256 = "d6708f97fde45cabf152d2223e6b33a59c3cb6118917e79e853bad84ef994607"
+blueprint_sha256 = "a7e4ee4302156f5df16814aa9c75fac8b9ccf904f8a4456fc2c4046af9b844fb"
 
 [verifier]
 timeout_sec = 1800.0

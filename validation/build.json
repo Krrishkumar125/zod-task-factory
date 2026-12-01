@@ -1,13 +1,13 @@
 {
-  "time": "2026-12-01T08:23:30Z",
+  "time": "2026-12-01T08:52:22Z",
   "results": {
     "array-unique-check": {
       "status": "built",
       "task": "tasks/array-unique-check",
-      "fail_to_pass": 57,
+      "fail_to_pass": 63,
       "pass_to_pass": 7847,
       "non_discriminating": 0,
-      "seconds": 53.5
+      "seconds": 54.0
     },
     "enum-case-insensitive": {
       "status": "built",
@@ -15,23 +15,23 @@
       "fail_to_pass": 48,
       "pass_to_pass": 7847,
       "non_discriminating": 3,
-      "seconds": 52.2
+      "seconds": 51.6
     },
     "from-json-schema-dependent-required": {
       "status": "built",
       "task": "tasks/from-json-schema-dependent-required",
-      "fail_to_pass": 30,
+      "fail_to_pass": 36,
       "pass_to_pass": 7847,
       "non_discriminating": 18,
-      "seconds": 51.7
+      "seconds": 49.2
     },
     "semver-string-format": {
       "status": "built",
       "task": "tasks/semver-string-format",
-      "fail_to_pass": 95,
+      "fail_to_pass": 106,
       "pass_to_pass": 7847,
       "non_discriminating": 1,
-      "seconds": 45.7
+      "seconds": 44.6
     },
     "string-collapse-whitespace": {
       "status": "built",
@@ -39,7 +39,7 @@
       "fail_to_pass": 51,
       "pass_to_pass": 7847,
       "non_discriminating": 0,
-      "seconds": 51.4
+      "seconds": 52.3
     }
   }
 }

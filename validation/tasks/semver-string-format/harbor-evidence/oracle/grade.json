@@ -1,7 +1,7 @@
 {
   "reward": 1,
-  "feature_total": 95,
-  "feature_passed": 95,
+  "feature_total": 106,
+  "feature_passed": 106,
   "feature_failed": [],
   "regression_total": 7847,
   "regression_failed": [],

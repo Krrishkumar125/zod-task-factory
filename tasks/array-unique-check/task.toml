@@ -17,11 +17,11 @@ language = "TypeScript"
 test_runner = "vitest"
 public_api = ["ZodArray.unique", "z.unique", "zod/mini unique", "$ZodCheckUnique"]
 tags = ["array", "check", "deep-equality", "issue-paths", "zod-mini"]
-fail_to_pass_count = 57
+fail_to_pass_count = 63
 pass_to_pass_count = 7847
 generated_by = "taskfactory 0.1.0"
 blueprint_source = "catalog"
-blueprint_sha256 = "0e3662d40fbeb67358b3e65160ad9a0d1828286066b90ea98e214f1a0a868feb"
+blueprint_sha256 = "255f98a72687495350e211ffae5558b2b97a6d6b036615e981e96e5b55d9c37d"
 
 [verifier]
 timeout_sec = 1800.0

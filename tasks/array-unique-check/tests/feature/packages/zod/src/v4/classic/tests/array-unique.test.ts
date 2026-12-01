@@ -57,6 +57,25 @@ test("plain objects are compared deeply and key order does not matter", () => {
   expect(schema.safeParse([{ a: 1, b: 2 }, { a: 1, b: 3 }]).success).toBe(true);
 });
 
+test("key order does not matter for objects that reach the check unchanged", () => {
+  const schema = z.array(z.record(z.string(), z.any())).unique();
+  const result = schema.safeParse([
+    { a: 1, b: { c: 2, d: 3 } },
+    { b: { d: 3, c: 2 }, a: 1 },
+  ]);
+  expect(result.success).toBe(false);
+  expect(result.error!.issues).toHaveLength(1);
+  expect(result.error!.issues[0].path).toEqual([1]);
+  expect(z.array(z.any()).unique().safeParse([{ x: 1, y: 2 }, { y: 2, x: 1 }]).success).toBe(false);
+});
+
+test("distinct bigints and booleans are not duplicates of each other", () => {
+  expect(z.array(z.bigint()).unique().safeParse([1n, 2n, 3n]).success).toBe(true);
+  expect(z.array(z.bigint()).unique().safeParse([1n, 2n, 1n]).error!.issues[0].path).toEqual([2]);
+  expect(z.array(z.boolean()).unique().safeParse([true, false]).success).toBe(true);
+  expect(z.array(z.boolean()).unique().safeParse([false, true, false]).error!.issues[0].path).toEqual([2]);
+});
+
 test("nested arrays and objects are compared deeply", () => {
   const schema = z.array(z.any()).unique();
   expect(schema.safeParse([[1, [2, { x: 3 }]], [1, [2, { x: 3 }]]]).success).toBe(false);

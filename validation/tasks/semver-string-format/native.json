@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "fail_to_pass": 95,
+  "fail_to_pass": 106,
   "pass_to_pass": 7847,
   "non_discriminating": [
     "zod|typecheck|packages/zod/src/v4/classic/tests/semver-format.test.ts::fromJSONSchema maps format semver to the check"

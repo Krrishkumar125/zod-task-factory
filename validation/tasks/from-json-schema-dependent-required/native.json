@@ -1,13 +1,13 @@
 {
   "ok": true,
-  "fail_to_pass": 30,
+  "fail_to_pass": 36,
   "pass_to_pass": 7847,
   "non_discriminating": [
-    "compile-mode|runtime|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::invalid dependentRequired values throw an error naming the keyword",
-    "zod|runtime|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::invalid dependentRequired values throw an error naming the keyword",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::a present dependency does not hide a later missing one",
     "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::dependentSchemas still throws, naming only dependentSchemas",
     "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::empty dependency lists never fail",
     "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::invalid dependentRequired values throw an error naming the keyword",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::issues do not abort refinements of an enclosing schema",
     "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::issues follow entry order, then dependency order",
     "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::no longer throws for dependentRequired",
     "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::non-object data is not rejected by the keyword alone",

@@ -21,7 +21,7 @@ fail_to_pass_count = 51
 pass_to_pass_count = 7847
 generated_by = "taskfactory 0.1.0"
 blueprint_source = "catalog"
-blueprint_sha256 = "95f244dc9d948f7f6d4ae9eebb209f9334c5b3c3d1b2966779b5c2acf943423e"
+blueprint_sha256 = "5b95e2b5e75ce86b0dbcf668dc016fa339acd5594260a4c22fc73a87afee5f32"
 
 [verifier]
 timeout_sec = 1800.0

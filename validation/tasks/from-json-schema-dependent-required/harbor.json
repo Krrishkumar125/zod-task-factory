@@ -4,14 +4,14 @@
     "agent": "nop",
     "reward": 0.0,
     "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-required/nop",
-    "seconds": 62.0,
+    "seconds": 63.5,
     "exit_code": 0
   },
   "oracle": {
     "agent": "oracle",
     "reward": 1.0,
     "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-required/oracle",
-    "seconds": 61.8,
+    "seconds": 63.9,
     "exit_code": 0
   }
 }

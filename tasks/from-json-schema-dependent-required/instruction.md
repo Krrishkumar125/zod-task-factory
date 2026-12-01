@@ -10,7 +10,7 @@ You are working in a checkout of `colinhacks/zod` (TypeScript) at commit `e8e206
 
 ### Accepted input
 
-- `dependentRequired` must be an object whose values are arrays of strings. Anything else (an array, a string, a value that is not an array, an array that holds a non-string) makes `fromJSONSchema` throw an `Error` whose message contains `dependentRequired`.
+- `dependentRequired` must be an object whose values are arrays of strings. Anything else (an array, a string, a value that is not an array, an array that holds a non-string) makes `fromJSONSchema` throw an `Error` whose message contains `dependentRequired` and explains the expected shape (it must not say the keyword is unsupported).
 - `dependentSchemas` must still throw, now with a message that names only `dependentSchemas` (it must not claim `dependentRequired` is unsupported).
 
 ### Validation
@@ -23,7 +23,7 @@ You are working in a checkout of `colinhacks/zod` (TypeScript) at commit `e8e206
   - `path: [dependency name]` (prefixed by the parent path when nested)
   - `message: 'Property "<dependency>" is required when "<property>" is present'`
   - `params: { keyword: "dependentRequired", property: "<property>", dependency: "<dependency>" }`
-- Issues are reported in the order of the `dependentRequired` entries, then the order of each dependency list. Other issues from the object schema (wrong types, missing `required` properties) are still reported in the same parse.
+- Issues are reported in the order of the `dependentRequired` entries, then the order of each dependency list. Other issues from the object schema (wrong types, missing `required` properties) are still reported in the same parse. The issues are not aborting: when the imported schema is nested in another schema, the checks and refinements of the enclosing schema still run.
 - Empty dependency lists are allowed and never fail.
 - The keyword works at any depth (inside `properties`, `items`, `$defs` referenced by `$ref`) and next to `type`, `properties`, `required` and `additionalProperties`.
 
