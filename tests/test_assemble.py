@@ -70,3 +70,39 @@ def test_agent_is_unprivileged_and_the_verifier_is_offline(tmp_path):
     assert conf["verifier"]["network_mode"] == "no-network"
     dockerfile = (out / "environment/Dockerfile").read_text()
     assert "USER node" in dockerfile and dockerfile.rstrip().splitlines()[-2] == "USER root"
+
+
+
+def test_restore_step_reverts_edited_tests_even_when_a_pathspec_matches_nothing(tmp_path):
+    import subprocess
+
+    cfg = load_config(ROOT / "factory.toml")
+    cfg = cfg.__class__(**{**cfg.__dict__, "tasks": tmp_path / "tasks"})
+    bp = load_blueprint(ROOT / "blueprints" / "semver-string-format")
+    prof = RepoProfile(**{**PROFILE.__dict__,
+                          "protected_pathspecs": ("'*.test.ts'", "'*.test.tsx'", "vitest.config.ts")})
+    out = assemble.write_task(bp, cfg, prof, ["a"], ["r"])
+    script = (out / "tests/test.sh").read_text()
+    restore = script[script.index("# 1. Put every"):script.index("# 2. Add the hidden")]
+
+    repo = tmp_path / "repo"
+    (repo / "pkg").mkdir(parents=True)
+    (repo / "pkg" / "a.test.ts").write_text("original\n")
+    (repo / "pkg" / "c.test.ts").write_text("original\n")
+
+    def git(*args):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@localhost", *args], cwd=repo,
+                              check=True, capture_output=True, text=True).stdout.strip()
+
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-qm", "base")
+    base = git("rev-parse", "HEAD")
+    (repo / "pkg" / "a.test.ts").write_text("edited by the solver\n")
+    (repo / "pkg" / "c.test.ts").unlink()
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    subprocess.run(["bash", "-c", f"BASE_COMMIT={base}; LOGS={logs}; cd {repo}\n{restore}"], check=True)
+    assert (repo / "pkg" / "a.test.ts").read_text() == "original\n"
+    assert (repo / "pkg" / "c.test.ts").read_text() == "original\n"
+    assert "still differ" not in (logs / "restore.log").read_text()

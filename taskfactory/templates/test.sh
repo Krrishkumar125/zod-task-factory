@@ -8,7 +8,13 @@ mkdir -p "$$LOGS"
 cd /app
 
 # 1. Put every existing test file and test config back to the base commit, so a solution cannot pass by editing tests.
-git checkout -q "$$BASE_COMMIT" -- ${protected_pathspecs} 2>>"$$LOGS/restore.log" || echo "restore warning (see restore.log)"
+#    One pathspec at a time: git refuses the whole checkout when any single pathspec matches nothing.
+for spec in ${protected_pathspecs}; do
+  git checkout -q "$$BASE_COMMIT" -- "$$spec" 2>>"$$LOGS/restore.log" || echo "nothing to restore for $$spec" >>"$$LOGS/restore.log"
+done
+if ! git diff --quiet "$$BASE_COMMIT" -- ${protected_pathspecs}; then
+  echo "protected files still differ from the base commit" | tee -a "$$LOGS/restore.log"
+fi
 
 # 2. Add the hidden feature tests at their repository paths.
 cp -R /tests/feature/. /app/

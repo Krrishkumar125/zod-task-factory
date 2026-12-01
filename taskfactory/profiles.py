@@ -53,7 +53,6 @@ def zod_profile(clone: Path) -> RepoProfile:
         test_command="pnpm exec vitest run",
         protected_pathspecs=(
             "'*.test.ts'",
-            "'*.test.tsx'",
             "vitest.config.ts",
             "vitest.compile.config.ts",
             "vitest.root.mjs",
