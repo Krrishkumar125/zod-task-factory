@@ -101,3 +101,11 @@ def test_node_grader_writes_no_reward_without_a_report(tmp_path):
     )
     assert proc.returncode == 2
     assert not (tmp_path / "reward.txt").exists()
+
+
+def test_only_worker_pool_failures_trigger_a_rerun():
+    from taskfactory.native import pool_failure
+
+    assert pool_failure(["[vitest-pool]: Timeout starting forks runner."])
+    assert not pool_failure(["TypeError: Cannot read properties of undefined"])
+    assert not pool_failure([])

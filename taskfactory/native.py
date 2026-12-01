@@ -11,6 +11,15 @@ from .testreport import file_of, load_states, load_unhandled
 from .workspace import Workspace
 
 
+# Messages vitest prints when its worker pool fails to start or stop a worker in time. They come from host
+# load, not from the code under test, so the run is repeated once before any verdict is drawn from it.
+POOL_FAILURE_MARKERS = ("[vitest-pool]", "Timeout starting forks runner", "Timeout waiting for worker")
+
+
+def pool_failure(unhandled: list[str]) -> bool:
+    return any(marker in message for message in unhandled for marker in POOL_FAILURE_MARKERS)
+
+
 @dataclass
 class NativeResult:
     fail_to_pass: list[str]
@@ -21,6 +30,7 @@ class NativeResult:
     superseded: list[str] = field(default_factory=list)
     unhandled: list[str] = field(default_factory=list)
     patch_applies: bool = True
+    retried_after_pool_failure: bool = False
 
     @property
     def ok(self) -> bool:
@@ -37,6 +47,7 @@ class NativeResult:
             "broken_regressions": self.broken_regressions,
             "superseded": self.superseded,
             "unhandled": self.unhandled,
+            "retried_after_pool_failure": self.retried_after_pool_failure,
         }
 
 
@@ -81,8 +92,12 @@ def evaluate(ws: Workspace, bp: Blueprint, base_states: dict[str, str], out_dir:
     ws.build(log=log)
     after_report = out_dir / "full-after.json"
     ws.run_tests(after_report, log=log)
-    after = load_states(after_report)
     unhandled = load_unhandled(after_report)
+    retried = pool_failure(unhandled)
+    if retried:
+        ws.run_tests(after_report, log=log)
+        unhandled = load_unhandled(after_report)
+    after = load_states(after_report)
     ws.reset()
 
     feature_ids = sorted(t for t in after if file_of(t) in feature_files)
@@ -102,4 +117,4 @@ def evaluate(ws: Workspace, bp: Blueprint, base_states: dict[str, str], out_dir:
         else:
             broken.append(t)
     return NativeResult(f2p, sorted(p2p), non_disc, failing_after, sorted(broken), sorted(superseded),
-                        unhandled)
+                        unhandled, retried_after_pool_failure=retried)
