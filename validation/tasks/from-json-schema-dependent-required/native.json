@@ -1,7 +1,7 @@
 {
-  "ok": true,
+  "ok": false,
   "fail_to_pass": 36,
-  "pass_to_pass": 7847,
+  "pass_to_pass": 7838,
   "non_discriminating": [
     "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::a present dependency does not hide a later missing one",
     "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::dependentSchemas still throws, naming only dependentSchemas",
@@ -23,7 +23,19 @@
     "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::works through $defs and $ref"
   ],
   "feature_failing_after": [],
-  "broken_regressions": [],
+  "broken_regressions": [
+    "zod|runtime|packages/zod/src/v4/classic/tests/map.test.ts::throws when the given map has invalid key and invalid input",
+    "zod|runtime|packages/zod/src/v4/classic/tests/redos.test.ts::no built-in pattern is ReDoS-vulnerable",
+    "zod|runtime|packages/zod/src/v4/classic/tests/standard-schema.test.ts::.toJSONSchema() returns StandardJSONSchemaV1",
+    "zod|runtime|packages/zod/src/v4/classic/tests/standard-schema.test.ts::length checks",
+    "zod|runtime|packages/zod/src/v4/classic/tests/standard-schema.test.ts::length checks#2",
+    "zod|runtime|packages/zod/src/v4/classic/tests/standard-schema.test.ts::length checks#3",
+    "zod|runtime|packages/zod/src/v4/classic/tests/standard-schema.test.ts::length checks#4",
+    "zod|runtime|packages/zod/src/v4/classic/tests/standard-schema.test.ts::schemas conform to StandardJSONSchemaV1",
+    "zod|runtime|packages/zod/src/v4/classic/tests/standard-schema.test.ts::z.toJSONSchema() returns StandardJSONSchemaV1"
+  ],
   "superseded": [],
-  "unhandled": []
+  "unhandled": [
+    "[vitest-pool]: Timeout starting forks runner."
+  ]
 }

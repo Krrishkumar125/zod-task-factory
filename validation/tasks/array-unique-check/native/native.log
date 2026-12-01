@@ -6,7 +6,7 @@ Breaking changes might not follow SemVer, please pin Vitest's version when using
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
 
-[exit 1 in 10.5s]
+[exit 1 in 11.8s]
 $ npx -y pnpm@10.12.1 build && find packages/zod -path packages/zod/src -prune -o -path packages/zod/node_modules -prune -o -type f -name '*.js' -exec touch {} +
 
 > @ build /workspace/innodata/repo/.work/repo
@@ -73,14 +73,14 @@ $ npx -y pnpm@10.12.1 build && find packages/zod -path packages/zod/src -prune -
 ✅ Created v4-mini/package.json
 
 ✨ Done! All stub package.json files have been created.
-Checked 326 files in 390ms. Fixed 1 file.
+Checked 326 files in 401ms. Fixed 1 file.
 
 > @ postbuild /workspace/innodata/repo/.work/repo
 > biome format --write .
 
-Formatted 438 files in 131ms. No fixes applied.
+Formatted 438 files in 123ms. No fixes applied.
 
-[exit 0 in 13.1s]
+[exit 0 in 11.8s]
 $ npx vitest run  --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
@@ -89,4 +89,4 @@ Breaking changes might not follow SemVer, please pin Vitest's version when using
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
 
-[exit 0 in 30.1s]
+[exit 0 in 28.9s]

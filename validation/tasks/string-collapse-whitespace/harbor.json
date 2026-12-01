@@ -4,14 +4,14 @@
     "agent": "nop",
     "reward": 0.0,
     "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/string-collapse-whitespace/nop",
-    "seconds": 72.6,
+    "seconds": 155.4,
     "exit_code": 0
   },
   "oracle": {
     "agent": "oracle",
     "reward": 1.0,
     "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/string-collapse-whitespace/oracle",
-    "seconds": 75.6,
+    "seconds": 67.0,
     "exit_code": 0
   }
 }

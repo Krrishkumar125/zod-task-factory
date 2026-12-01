@@ -1,3 +1,2 @@
-restore warning (see restore.log)
 test runner exit code: 1
 reward=0 feature 0/63 regressions failed 0/7847

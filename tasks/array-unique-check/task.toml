@@ -26,12 +26,14 @@ blueprint_sha256 = "255f98a72687495350e211ffae5558b2b97a6d6b036615e981e96e5b55d9
 [verifier]
 timeout_sec = 1800.0
 environment_mode = "shared"
+network_mode = "no-network"
 collect = []
 
 [verifier.env]
 
 [agent]
 timeout_sec = 3600.0
+user = "node"
 
 [environment]
 network_mode = "public"

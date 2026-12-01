@@ -114,3 +114,61 @@ Share results by running `harbor upload
 
 
 [exit 0 in 95.4s]
+$ harbor run -p /workspace/innodata/repo/tasks/array-unique-check -a nop -k 1 -o /workspace/innodata/repo/validation/harbor-jobs/array-unique-check/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:10 0:00:00
+
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 10s
+Results written to 
+/workspace/innodata/repo/validation/harbor-jobs/array-unique-check/nop/2026-12-0
+1__15-29-37/result.json
+Inspect results by running `harbor view 
+/workspace/innodata/repo/validation/harbor-jobs/array-unique-check/nop`
+Share results by running `harbor upload 
+/workspace/innodata/repo/validation/harbor-jobs/array-unique-check/nop/2026-12-0
+1__15-29-37`
+
+
+[exit 0 in 77.0s]
+$ harbor run -p /workspace/innodata/repo/tasks/array-unique-check -a oracle -k 1 -o /workspace/innodata/repo/validation/harbor-jobs/array-unique-check/oracle --no-delete -y
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:09 0:00:00
+
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 9s
+Results written to 
+/workspace/innodata/repo/validation/harbor-jobs/array-unique-check/oracle/2026-1
+2-01__15-30-53/result.json
+Inspect results by running `harbor view 
+/workspace/innodata/repo/validation/harbor-jobs/array-unique-check/oracle`
+Share results by running `harbor upload 
+/workspace/innodata/repo/validation/harbor-jobs/array-unique-check/oracle/2026-1
+2-01__15-30-53`
+
+
+[exit 0 in 74.4s]
