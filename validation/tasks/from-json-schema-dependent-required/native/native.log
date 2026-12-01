@@ -6,7 +6,7 @@ Breaking changes might not follow SemVer, please pin Vitest's version when using
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
 
-[exit 1 in 11.9s]
+[exit 1 in 16.3s]
 $ npx -y pnpm@10.12.1 build && find packages/zod -path packages/zod/src -prune -o -path packages/zod/node_modules -prune -o -type f -name '*.js' -exec touch {} +
 
 > @ build /workspace/innodata/repo/.work/repo
@@ -73,14 +73,14 @@ $ npx -y pnpm@10.12.1 build && find packages/zod -path packages/zod/src -prune -
 ✅ Created v4-mini/package.json
 
 ✨ Done! All stub package.json files have been created.
-Checked 326 files in 365ms. No fixes applied.
+Checked 326 files in 368ms. No fixes applied.
 
 > @ postbuild /workspace/innodata/repo/.work/repo
 > biome format --write .
 
-Formatted 438 files in 122ms. No fixes applied.
+Formatted 438 files in 136ms. No fixes applied.
 
-[exit 0 in 11.0s]
+[exit 0 in 12.0s]
 $ npx vitest run  --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
@@ -88,10 +88,5 @@ Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-[vitest-pool]: Timeout terminating forks worker for test files /workspace/innodata/repo/.work/repo/packages/zod/src/v4/core/tests/locales/parity.test.ts.
-[vitest-pool]: Failed to terminate forks worker for test files /workspace/innodata/repo/.work/repo/packages/zod/src/v4/core/tests/locales/parity.test.ts. Error: [vitest-pool-runner]: Timeout waiting for worker to respond
-    at Timeout.<anonymous> (file:///workspace/innodata/repo/.work/repo/node_modules/.pnpm/vitest@4.1.5_@opentelemetry+api@1.9.0_@types+node@22.13.13_vite@7.3.2_@types+node@22.13_3c5f5c8e3235049fc436edc8d0ecf9e9/node_modules/vitest/dist/chunks/cli-api.Cjt90eJu.js:3028:58)
-    at listOnTimeout (node:internal/timers:685:17)
-    at processTimers (node:internal/timers:618:7)
 
-[exit 1 in 145.8s]
+[exit 0 in 29.8s]

@@ -2312,3 +2312,138 @@ $ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
 $ git clean -fdq
 
 [exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/blueprints/from-json-schema-dependent-required/solution.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-00.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-01.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-02.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-03.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-04.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-05.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-06.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-07.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-08.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-09.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-10.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]
+$ git apply --whitespace=nowarn /workspace/innodata/repo/validation/tasks/from-json-schema-dependent-required/mutation/mutant-11.patch
+
+[exit 0 in 0.0s]
+$ git checkout -q -f e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+
+[exit 0 in 0.0s]
+$ git clean -fdq
+
+[exit 0 in 0.0s]

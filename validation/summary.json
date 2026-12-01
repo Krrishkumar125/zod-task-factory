@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-01T10:24:22Z",
+  "time": "2026-12-01T10:34:20Z",
   "repository": "colinhacks/zod",
   "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
   "gates": {
@@ -43,15 +43,15 @@
       "category": "interop-import",
       "subsystem": "JSON Schema import (fromJSONSchema)",
       "novel": true,
-      "native_ok": false,
+      "native_ok": true,
       "fail_to_pass": 36,
-      "pass_to_pass": 7838,
+      "pass_to_pass": 7847,
       "nop_reward": 0.0,
       "oracle_reward": 1.0,
       "harbor_ok": true,
       "mutation_score": 1.0,
       "mutants": "12/12",
-      "accepted": false
+      "accepted": true
     },
     {
       "task": "semver-string-format",
@@ -84,7 +84,7 @@
       "accepted": true
     }
   ],
-  "accepted": 4,
+  "accepted": 5,
   "variation": {
     "max_similarity": 0.2428,
     "distinct_categories": 5,
@@ -93,6 +93,7 @@
   "manifest": {
     "array-unique-check": "ace971a6f88c85de82353258b426e8a05bf9cf60e4d1ffbf68479db56d02135e",
     "enum-case-insensitive": "e321bb7249e6ce2bb737b97534e93bd5aa716066af8a2943023014e7a27b0487",
+    "from-json-schema-dependent-required": "c135e49590cd3760297f6e3123dacc9f58082f9d2c8cc7de02e9e769c08cfeb1",
     "semver-string-format": "41d1f5cee9d924915bfd32f2956fcd4209818410c3a93f560b36db3273168191",
     "string-collapse-whitespace": "51df4a2d33328b27bb6ed7a8439214bafc99d4f43f0f2ea01c3e9f872520d538"
   }
