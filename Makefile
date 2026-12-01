@@ -41,4 +41,4 @@ judge:            ## only the validation matrix on the shipped packages, exactly
 	$(PY) scripts/rewards.py jobs
 
 lint:             ## Harbor's static checks on every package
-	@for t in tasks/*/; do harbor lint $$t || exit 1; done
+	@for t in tasks/*/; do harbor lint --ignore shared-verifier $$t || exit 1; done

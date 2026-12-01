@@ -61,3 +61,12 @@ def test_assembly_is_deterministic(tmp_path):
     first = assemble.tree_digest(out)
     _, _, out2 = build(tmp_path)
     assert assemble.tree_digest(out2) == first
+
+
+def test_agent_is_unprivileged_and_the_verifier_is_offline(tmp_path):
+    _, _, out = build(tmp_path)
+    conf = tomllib.loads((out / "task.toml").read_text())
+    assert conf["agent"]["user"] == "node"
+    assert conf["verifier"]["network_mode"] == "no-network"
+    dockerfile = (out / "environment/Dockerfile").read_text()
+    assert "USER node" in dockerfile and dockerfile.rstrip().splitlines()[-2] == "USER root"

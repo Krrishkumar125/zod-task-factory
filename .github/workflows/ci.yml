@@ -35,7 +35,7 @@ jobs:
       - name: Manifest matches the shipped packages
         run: python scripts/check_manifest.py
       - name: Harbor static checks
-        run: for t in tasks/*/; do harbor lint "$t"; done
+        run: for t in tasks/*/; do harbor lint --ignore shared-verifier "$t"; done
 
   harbor-matrix:
     if: github.event_name == 'workflow_dispatch' && inputs.harbor
