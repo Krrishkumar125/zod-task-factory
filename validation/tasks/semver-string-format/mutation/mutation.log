@@ -6,7 +6,7 @@ Breaking changes might not follow SemVer, please pin Vitest's version when using
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
 
-[exit 1 in 10.8s]
+[exit 1 in 12.2s]
 $ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
@@ -15,7 +15,7 @@ Breaking changes might not follow SemVer, please pin Vitest's version when using
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
 
-[exit 1 in 4.6s]
+[exit 1 in 4.9s]
 $ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
@@ -24,7 +24,70 @@ Breaking changes might not follow SemVer, please pin Vitest's version when using
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
 
-[exit 0 in 4.5s]
+[exit 1 in 5.4s]
+$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+[exit 1 in 3.8s]
+$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+[exit 1 in 4.1s]
+$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+[exit 1 in 3.9s]
+$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+[exit 1 in 3.4s]
+$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+[exit 1 in 3.4s]
+$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+[exit 1 in 3.3s]
+$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+[exit 1 in 3.3s]
 $ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
 Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
@@ -43,66 +106,3 @@ Testing types with tsc and vue-tsc is an experimental feature.
 Breaking changes might not follow SemVer, please pin Vitest's version when using it.
 
 [exit 1 in 3.6s]
-$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-
-[exit 1 in 3.7s]
-$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-
-[exit 0 in 3.1s]
-$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-
-[exit 0 in 3.1s]
-$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-
-[exit 1 in 3.3s]
-$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-
-[exit 1 in 3.2s]
-$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-
-[exit 1 in 3.1s]
-$ npx vitest run packages/zod/src/v4/classic/tests/semver-format.test.ts --reporter=/workspace/innodata/repo/taskfactory/templates/reporter.mjs
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-Testing types with tsc and vue-tsc is an experimental feature.
-Breaking changes might not follow SemVer, please pin Vitest's version when using it.
-
-[exit 1 in 3.0s]

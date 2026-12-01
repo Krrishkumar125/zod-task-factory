@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-01T08:44:38Z",
+  "time": "2026-12-01T09:16:45Z",
   "repository": "colinhacks/zod",
   "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
   "gates": {
@@ -14,14 +14,14 @@
       "subsystem": "array checks and issue reporting",
       "novel": true,
       "native_ok": true,
-      "fail_to_pass": 57,
+      "fail_to_pass": 63,
       "pass_to_pass": 7847,
       "nop_reward": 0.0,
       "oracle_reward": 1.0,
       "harbor_ok": true,
-      "mutation_score": 0.6667,
-      "mutants": "8/12",
-      "accepted": false
+      "mutation_score": 0.9167,
+      "mutants": "11/12",
+      "accepted": true
     },
     {
       "task": "enum-case-insensitive",
@@ -44,14 +44,14 @@
       "subsystem": "JSON Schema import (fromJSONSchema)",
       "novel": true,
       "native_ok": true,
-      "fail_to_pass": 30,
+      "fail_to_pass": 36,
       "pass_to_pass": 7847,
       "nop_reward": 0.0,
       "oracle_reward": 1.0,
       "harbor_ok": true,
-      "mutation_score": 0.75,
-      "mutants": "9/12",
-      "accepted": false
+      "mutation_score": 1.0,
+      "mutants": "12/12",
+      "accepted": true
     },
     {
       "task": "semver-string-format",
@@ -59,14 +59,14 @@
       "subsystem": "string formats and JSON Schema interop",
       "novel": true,
       "native_ok": true,
-      "fail_to_pass": 95,
+      "fail_to_pass": 106,
       "pass_to_pass": 7847,
       "nop_reward": 0.0,
       "oracle_reward": 1.0,
       "harbor_ok": true,
-      "mutation_score": 0.75,
-      "mutants": "9/12",
-      "accepted": false
+      "mutation_score": 1.0,
+      "mutants": "12/12",
+      "accepted": true
     },
     {
       "task": "string-collapse-whitespace",
@@ -79,22 +79,22 @@
       "nop_reward": 0.0,
       "oracle_reward": 1.0,
       "harbor_ok": true,
-      "mutation_score": 0.9167,
-      "mutants": "11/12",
+      "mutation_score": 1.0,
+      "mutants": "12/12",
       "accepted": true
     }
   ],
-  "accepted": 2,
+  "accepted": 5,
   "variation": {
-    "max_similarity": 0.2542,
+    "max_similarity": 0.2428,
     "distinct_categories": 5,
     "distinct_subsystems": 5
   },
   "manifest": {
-    "array-unique-check": "118138b8881b79f5a029779d5d42803bfeb5f1ca521d8a96b3e770198e488341",
+    "array-unique-check": "ef43adddf9ff704d2136759df288b9e0ecdb8719ba00275d9bd08c2af0379692",
     "enum-case-insensitive": "83a26ade5d567e0a07f46047d1b09ba151e1fe0c157a6a9bd20027218a2dad34",
-    "from-json-schema-dependent-required": "ab6101cf98e9ce980830afd4542b8315b8650611894238174512a9592391c9f4",
-    "semver-string-format": "1552bce0b41e0ed3fd9ec13b4715e48ca6802fb5381fe41f173378217ab65e12",
-    "string-collapse-whitespace": "ba3a4b159971e28e16488d835136383afa20a644bf0c0f0b7b5e2603e401fcd8"
+    "from-json-schema-dependent-required": "8986ac4caecedd798511ef0346974767c8d17f3393bd8094ae6dd2291942cd3b",
+    "semver-string-format": "ba9bd50582de9c7305be072bc525e1ffacdb8d6f0b838d0de2ffb1f626add1d9",
+    "string-collapse-whitespace": "aaa48a29f841d75dd11b9754ddc525ebf405b9e7930eb52b616c5d65a1755faa"
   }
 }

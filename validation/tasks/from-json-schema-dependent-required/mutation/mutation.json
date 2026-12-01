@@ -1,37 +1,9 @@
 {
   "task": "from-json-schema-dependent-required",
   "mutants": 12,
-  "killed": 9,
-  "score": 0.75,
-  "survivors": [
-    {
-      "index": 2,
-      "operator": "continue-to-break",
-      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
-      "line": "if (Object.prototype.hasOwnProperty.call(value, dependency)) continue;",
-      "mutated": "if (Object.prototype.hasOwnProperty.call(value, dependency)) break;",
-      "status": "survived",
-      "failing_tests": 0
-    },
-    {
-      "index": 3,
-      "operator": "true-to-false",
-      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
-      "line": "continue: true,",
-      "mutated": "continue: false,",
-      "status": "survived",
-      "failing_tests": 0
-    },
-    {
-      "index": 7,
-      "operator": "and-to-or",
-      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
-      "line": "Object.values(value).every((deps) => Array.isArray(deps) && deps.every((dep) => typeof dep === \"string\"));",
-      "mutated": "Object.values(value).every((deps) => Array.isArray(deps) || deps.every((dep) => typeof dep === \"string\"));",
-      "status": "survived",
-      "failing_tests": 0
-    }
-  ],
+  "killed": 12,
+  "score": 1.0,
+  "survivors": [],
   "all": [
     {
       "index": 0,
@@ -40,7 +12,7 @@
       "line": "if (typeof value !== \"object\" || value === null || Array.isArray(value)) return;",
       "mutated": "if (typeof value !== \"object\" || value !== null || Array.isArray(value)) return;",
       "status": "killed",
-      "failing_tests": 16
+      "failing_tests": 20
     },
     {
       "index": 1,
@@ -49,7 +21,7 @@
       "line": "if (!Object.prototype.hasOwnProperty.call(value, property)) continue;",
       "mutated": "if (Object.prototype.hasOwnProperty.call(value, property)) continue;",
       "status": "killed",
-      "failing_tests": 16
+      "failing_tests": 20
     },
     {
       "index": 2,
@@ -57,8 +29,8 @@
       "file": "packages/zod/src/v4/classic/from-json-schema.ts",
       "line": "if (Object.prototype.hasOwnProperty.call(value, dependency)) continue;",
       "mutated": "if (Object.prototype.hasOwnProperty.call(value, dependency)) break;",
-      "status": "survived",
-      "failing_tests": 0
+      "status": "killed",
+      "failing_tests": 2
     },
     {
       "index": 3,
@@ -66,8 +38,8 @@
       "file": "packages/zod/src/v4/classic/from-json-schema.ts",
       "line": "continue: true,",
       "mutated": "continue: false,",
-      "status": "survived",
-      "failing_tests": 0
+      "status": "killed",
+      "failing_tests": 2
     },
     {
       "index": 4,
@@ -76,7 +48,7 @@
       "line": "return guard.pipe(schema);",
       "mutated": "return undefined as any;",
       "status": "killed",
-      "failing_tests": 26
+      "failing_tests": 30
     },
     {
       "index": 5,
@@ -85,7 +57,7 @@
       "line": "typeof value === \"object\" &&",
       "mutated": "typeof value !== \"object\" &&",
       "status": "killed",
-      "failing_tests": 28
+      "failing_tests": 32
     },
     {
       "index": 6,
@@ -94,7 +66,7 @@
       "line": "value !== null &&",
       "mutated": "value === null &&",
       "status": "killed",
-      "failing_tests": 28
+      "failing_tests": 32
     },
     {
       "index": 7,
@@ -102,8 +74,8 @@
       "file": "packages/zod/src/v4/classic/from-json-schema.ts",
       "line": "Object.values(value).every((deps) => Array.isArray(deps) && deps.every((dep) => typeof dep === \"string\"));",
       "mutated": "Object.values(value).every((deps) => Array.isArray(deps) || deps.every((dep) => typeof dep === \"string\"));",
-      "status": "survived",
-      "failing_tests": 0
+      "status": "killed",
+      "failing_tests": 2
     },
     {
       "index": 8,
@@ -112,7 +84,7 @@
       "line": "if (!valid) {",
       "mutated": "if (valid) {",
       "status": "killed",
-      "failing_tests": 28
+      "failing_tests": 34
     },
     {
       "index": 9,
@@ -121,7 +93,7 @@
       "line": "return value as Record<string, string[]>;",
       "mutated": "return undefined as any;",
       "status": "killed",
-      "failing_tests": 28
+      "failing_tests": 32
     },
     {
       "index": 10,
@@ -130,7 +102,7 @@
       "line": "if (schema.dependentSchemas !== undefined) {",
       "mutated": "if (schema.dependentSchemas === undefined) {",
       "status": "killed",
-      "failing_tests": 30
+      "failing_tests": 36
     },
     {
       "index": 11,
@@ -139,7 +111,7 @@
       "line": "if (schema.dependentRequired !== undefined) {",
       "mutated": "if (schema.dependentRequired === undefined) {",
       "status": "killed",
-      "failing_tests": 24
+      "failing_tests": 30
     }
   ]
 }

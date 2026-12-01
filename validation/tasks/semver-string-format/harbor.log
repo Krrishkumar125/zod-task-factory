@@ -56,3 +56,61 @@ Share results by running `harbor upload
 
 
 [exit 0 in 71.8s]
+$ harbor run -p /workspace/innodata/repo/tasks/semver-string-format -a nop -k 1 -o /workspace/innodata/repo/validation/harbor-jobs/semver-string-format/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:59 0:00:00
+
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 0s
+Results written to 
+/workspace/innodata/repo/validation/harbor-jobs/semver-string-format/nop/2026-12
+-01__14-33-03/result.json
+Inspect results by running `harbor view 
+/workspace/innodata/repo/validation/harbor-jobs/semver-string-format/nop`
+Share results by running `harbor upload 
+/workspace/innodata/repo/validation/harbor-jobs/semver-string-format/nop/2026-12
+-01__14-33-03`
+
+
+[exit 0 in 65.1s]
+$ harbor run -p /workspace/innodata/repo/tasks/semver-string-format -a oracle -k 1 -o /workspace/innodata/repo/validation/harbor-jobs/semver-string-format/oracle --no-delete -y
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:33 0:00:00
+
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 33s
+Results written to 
+/workspace/innodata/repo/validation/harbor-jobs/semver-string-format/oracle/2026
+-12-01__14-34-09/result.json
+Inspect results by running `harbor view 
+/workspace/innodata/repo/validation/harbor-jobs/semver-string-format/oracle`
+Share results by running `harbor upload 
+/workspace/innodata/repo/validation/harbor-jobs/semver-string-format/oracle/2026
+-12-01__14-34-09`
+
+
+[exit 0 in 218.1s]

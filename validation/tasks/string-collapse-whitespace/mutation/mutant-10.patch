@@ -55,7 +55,7 @@ index 48c26d45..49b1bfaf 100644
  // @__NO_SIDE_EFFECTS__
  export function _slugify(): checks.$ZodCheckOverwrite<string> {
 diff --git a/packages/zod/src/v4/core/util.ts b/packages/zod/src/v4/core/util.ts
-index 747494ab..8b1b8a21 100644
+index 747494ab..f9f5a9a1 100644
 --- a/packages/zod/src/v4/core/util.ts
 +++ b/packages/zod/src/v4/core/util.ts
 @@ -384,6 +384,21 @@ export function esc(str: string): string {
@@ -67,13 +67,13 @@ index 747494ab..8b1b8a21 100644
 + * endings are first normalised to "\n", a run holding one line break becomes "\n" and a run holding two
 + * or more becomes "\n\n", so paragraphs survive.
 + */
-+export function collapseWhitespace(input: string, preserveNewlines = false): string {
++export function collapseWhitespace(input: string, preserveNewlines: boolean): string {
 +  const trimmed = input.trim();
-+  if (!preserveNewlines) return trimmed.replace(/\s+/g, "");
++  if (!preserveNewlines) return trimmed.replace(/\s+/g, " ");
 +  return trimmed.replace(/\r\n?/g, "\n").replace(/\s+/g, (run) => {
 +    let breaks = 0;
 +    for (const char of run) if (char === "\n") breaks++;
-+    return breaks === 0 ? " " : breaks === 1 ? "\n" : "\n\n";
++    return breaks !== 0 ? " " : breaks === 1 ? "\n" : "\n\n";
 +  });
 +}
 +

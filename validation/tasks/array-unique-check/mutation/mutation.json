@@ -1,42 +1,15 @@
 {
   "task": "array-unique-check",
   "mutants": 12,
-  "killed": 8,
-  "score": 0.6667,
+  "killed": 11,
+  "score": 0.9167,
   "survivors": [
-    {
-      "index": 3,
-      "operator": "empty-return",
-      "file": "packages/zod/src/v4/core/checks.ts",
-      "line": "return `i:${value}`;",
-      "mutated": "return undefined as any;",
-      "status": "survived",
-      "failing_tests": 0
-    },
-    {
-      "index": 4,
-      "operator": "empty-return",
-      "file": "packages/zod/src/v4/core/checks.ts",
-      "line": "return `b:${value}`;",
-      "mutated": "return undefined as any;",
-      "status": "survived",
-      "failing_tests": 0
-    },
     {
       "index": 5,
       "operator": "empty-return",
       "file": "packages/zod/src/v4/core/checks.ts",
       "line": "return \"u\";",
       "mutated": "return undefined as any;",
-      "status": "survived",
-      "failing_tests": 0
-    },
-    {
-      "index": 11,
-      "operator": "drop-sort",
-      "file": "packages/zod/src/v4/core/checks.ts",
-      "line": "const keys = Object.keys(record).sort();",
-      "mutated": "const keys = Object.keys(record);",
       "status": "survived",
       "failing_tests": 0
     }
@@ -49,7 +22,7 @@
       "line": "return this.check(checks.unique(params as never));",
       "mutated": "return undefined as any;",
       "status": "killed",
-      "failing_tests": 36
+      "failing_tests": 40
     },
     {
       "index": 1,
@@ -75,8 +48,8 @@
       "file": "packages/zod/src/v4/core/checks.ts",
       "line": "return `i:${value}`;",
       "mutated": "return undefined as any;",
-      "status": "survived",
-      "failing_tests": 0
+      "status": "killed",
+      "failing_tests": 2
     },
     {
       "index": 4,
@@ -84,8 +57,8 @@
       "file": "packages/zod/src/v4/core/checks.ts",
       "line": "return `b:${value}`;",
       "mutated": "return undefined as any;",
-      "status": "survived",
-      "failing_tests": 0
+      "status": "killed",
+      "failing_tests": 2
     },
     {
       "index": 5,
@@ -130,7 +103,7 @@
       "line": "if (!isArray && proto !== Object.prototype && proto !== null) return identityKey(value, refs);",
       "mutated": "if (!isArray && proto === Object.prototype && proto !== null) return identityKey(value, refs);",
       "status": "killed",
-      "failing_tests": 8
+      "failing_tests": 10
     },
     {
       "index": 10,
@@ -147,8 +120,8 @@
       "file": "packages/zod/src/v4/core/checks.ts",
       "line": "const keys = Object.keys(record).sort();",
       "mutated": "const keys = Object.keys(record);",
-      "status": "survived",
-      "failing_tests": 0
+      "status": "killed",
+      "failing_tests": 2
     }
   ]
 }

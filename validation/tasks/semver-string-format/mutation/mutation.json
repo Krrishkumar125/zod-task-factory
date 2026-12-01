@@ -1,37 +1,9 @@
 {
   "task": "semver-string-format",
   "mutants": 12,
-  "killed": 9,
-  "score": 0.75,
-  "survivors": [
-    {
-      "index": 2,
-      "operator": "false-to-true",
-      "file": "packages/zod/src/v4/core/api.ts",
-      "line": "abort: false,",
-      "mutated": "abort: true,",
-      "status": "survived",
-      "failing_tests": 0
-    },
-    {
-      "index": 6,
-      "operator": "one-to-two",
-      "file": "packages/zod/src/v4/core/regexes.ts",
-      "line": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
-      "mutated": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[2-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
-      "status": "survived",
-      "failing_tests": 0
-    },
-    {
-      "index": 7,
-      "operator": "one-to-two",
-      "file": "packages/zod/src/v4/core/regexes.ts",
-      "line": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
-      "mutated": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[2-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
-      "status": "survived",
-      "failing_tests": 0
-    }
-  ],
+  "killed": 12,
+  "score": 1.0,
+  "survivors": [],
   "all": [
     {
       "index": 0,
@@ -40,7 +12,7 @@
       "line": "return this.check(core._semver(ZodSemVer, params));",
       "mutated": "return undefined as any;",
       "status": "killed",
-      "failing_tests": 4
+      "failing_tests": 6
     },
     {
       "index": 1,
@@ -49,7 +21,7 @@
       "line": "return core._semver(ZodSemVer, params);",
       "mutated": "return undefined as any;",
       "status": "killed",
-      "failing_tests": 80
+      "failing_tests": 90
     },
     {
       "index": 2,
@@ -57,8 +29,8 @@
       "file": "packages/zod/src/v4/core/api.ts",
       "line": "abort: false,",
       "mutated": "abort: true,",
-      "status": "survived",
-      "failing_tests": 0
+      "status": "killed",
+      "failing_tests": 2
     },
     {
       "index": 3,
@@ -67,7 +39,7 @@
       "line": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "mutated": "/^(0|[2-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "status": "killed",
-      "failing_tests": 32
+      "failing_tests": 36
     },
     {
       "index": 4,
@@ -93,8 +65,8 @@
       "file": "packages/zod/src/v4/core/regexes.ts",
       "line": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "mutated": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[2-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
-      "status": "survived",
-      "failing_tests": 0
+      "status": "killed",
+      "failing_tests": 8
     },
     {
       "index": 7,
@@ -102,8 +74,8 @@
       "file": "packages/zod/src/v4/core/regexes.ts",
       "line": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "mutated": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[2-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
-      "status": "survived",
-      "failing_tests": 0
+      "status": "killed",
+      "failing_tests": 8
     },
     {
       "index": 8,
@@ -112,7 +84,7 @@
       "line": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "mutated": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[2-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "status": "killed",
-      "failing_tests": 10
+      "failing_tests": 12
     },
     {
       "index": 9,
@@ -121,7 +93,7 @@
       "line": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "mutated": "/^(1|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "status": "killed",
-      "failing_tests": 6
+      "failing_tests": 8
     },
     {
       "index": 10,
@@ -130,7 +102,7 @@
       "line": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "mutated": "/^(0|[1-9]\\d*)\\.(1|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "status": "killed",
-      "failing_tests": 30
+      "failing_tests": 36
     },
     {
       "index": 11,
@@ -139,7 +111,7 @@
       "line": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "mutated": "/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(1|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$/;",
       "status": "killed",
-      "failing_tests": 30
+      "failing_tests": 34
     }
   ]
 }

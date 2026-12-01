@@ -1,19 +1,9 @@
 {
   "task": "string-collapse-whitespace",
   "mutants": 12,
-  "killed": 11,
-  "score": 0.9167,
-  "survivors": [
-    {
-      "index": 3,
-      "operator": "false-to-true",
-      "file": "packages/zod/src/v4/core/util.ts",
-      "line": "export function collapseWhitespace(input: string, preserveNewlines = false): string {",
-      "mutated": "export function collapseWhitespace(input: string, preserveNewlines = true): string {",
-      "status": "survived",
-      "failing_tests": 0
-    }
-  ],
+  "killed": 12,
+  "score": 1.0,
+  "survivors": [],
   "all": [
     {
       "index": 0,
@@ -44,15 +34,6 @@
     },
     {
       "index": 3,
-      "operator": "false-to-true",
-      "file": "packages/zod/src/v4/core/util.ts",
-      "line": "export function collapseWhitespace(input: string, preserveNewlines = false): string {",
-      "mutated": "export function collapseWhitespace(input: string, preserveNewlines = true): string {",
-      "status": "survived",
-      "failing_tests": 0
-    },
-    {
-      "index": 4,
       "operator": "drop-trim",
       "file": "packages/zod/src/v4/core/util.ts",
       "line": "const trimmed = input.trim();",
@@ -61,7 +42,7 @@
       "failing_tests": 18
     },
     {
-      "index": 5,
+      "index": 4,
       "operator": "drop-negation",
       "file": "packages/zod/src/v4/core/util.ts",
       "line": "if (!preserveNewlines) return trimmed.replace(/\\s+/g, \" \");",
@@ -70,7 +51,7 @@
       "failing_tests": 18
     },
     {
-      "index": 6,
+      "index": 5,
       "operator": "zero-to-one",
       "file": "packages/zod/src/v4/core/util.ts",
       "line": "let breaks = 0;",
@@ -79,7 +60,7 @@
       "failing_tests": 8
     },
     {
-      "index": 7,
+      "index": 6,
       "operator": "flip-equality",
       "file": "packages/zod/src/v4/core/util.ts",
       "line": "for (const char of run) if (char === \"\\n\") breaks++;",
@@ -88,7 +69,7 @@
       "failing_tests": 10
     },
     {
-      "index": 8,
+      "index": 7,
       "operator": "one-to-two",
       "file": "packages/zod/src/v4/core/util.ts",
       "line": "return breaks === 0 ? \" \" : breaks === 1 ? \"\\n\" : \"\\n\\n\";",
@@ -97,7 +78,7 @@
       "failing_tests": 8
     },
     {
-      "index": 9,
+      "index": 8,
       "operator": "true-to-false",
       "file": "packages/zod/src/v4/core/api.ts",
       "line": "const preserveNewlines = params?.preserveNewlines === true;",
@@ -106,7 +87,7 @@
       "failing_tests": 12
     },
     {
-      "index": 10,
+      "index": 9,
       "operator": "space-to-empty",
       "file": "packages/zod/src/v4/core/util.ts",
       "line": "if (!preserveNewlines) return trimmed.replace(/\\s+/g, \" \");",
@@ -115,13 +96,22 @@
       "failing_tests": 16
     },
     {
-      "index": 11,
+      "index": 10,
       "operator": "flip-equality",
       "file": "packages/zod/src/v4/core/util.ts",
       "line": "return breaks === 0 ? \" \" : breaks === 1 ? \"\\n\" : \"\\n\\n\";",
       "mutated": "return breaks !== 0 ? \" \" : breaks === 1 ? \"\\n\" : \"\\n\\n\";",
       "status": "killed",
       "failing_tests": 10
+    },
+    {
+      "index": 11,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/util.ts",
+      "line": "if (!preserveNewlines) return trimmed.replace(/\\s+/g, \" \");",
+      "mutated": "if (!preserveNewlines) return undefined as any;",
+      "status": "killed",
+      "failing_tests": 22
     }
   ]
 }

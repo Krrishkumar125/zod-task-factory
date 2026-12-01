@@ -3,7 +3,7 @@
     {
       "a": "array-unique-check",
       "b": "enum-case-insensitive",
-      "similarity": 0.0759,
+      "similarity": 0.0709,
       "shared_files": [
         "packages/zod/src/v4/classic/schemas.ts"
       ],
@@ -12,14 +12,14 @@
     {
       "a": "array-unique-check",
       "b": "from-json-schema-dependent-required",
-      "similarity": 0.025,
+      "similarity": 0.0312,
       "shared_files": [],
       "same_category": false
     },
     {
       "a": "array-unique-check",
       "b": "semver-string-format",
-      "similarity": 0.1167,
+      "similarity": 0.1181,
       "shared_files": [
         "packages/zod/src/v4/classic/schemas.ts",
         "packages/zod/src/v4/core/api.ts",
@@ -30,7 +30,7 @@
     {
       "a": "array-unique-check",
       "b": "string-collapse-whitespace",
-      "similarity": 0.2542,
+      "similarity": 0.2428,
       "shared_files": [
         "packages/zod/src/v4/classic/checks.ts",
         "packages/zod/src/v4/classic/schemas.ts",
@@ -42,14 +42,14 @@
     {
       "a": "enum-case-insensitive",
       "b": "from-json-schema-dependent-required",
-      "similarity": 0.0139,
+      "similarity": 0.0263,
       "shared_files": [],
       "same_category": false
     },
     {
       "a": "enum-case-insensitive",
       "b": "semver-string-format",
-      "similarity": 0.1091,
+      "similarity": 0.105,
       "shared_files": [
         "packages/zod/src/v4/classic/schemas.ts",
         "packages/zod/src/v4/core/compile.ts",
@@ -70,7 +70,7 @@
     {
       "a": "from-json-schema-dependent-required",
       "b": "semver-string-format",
-      "similarity": 0.067,
+      "similarity": 0.0729,
       "shared_files": [
         "packages/zod/src/v4/classic/from-json-schema.ts"
       ],
@@ -79,14 +79,14 @@
     {
       "a": "from-json-schema-dependent-required",
       "b": "string-collapse-whitespace",
-      "similarity": 0.0179,
+      "similarity": 0.0333,
       "shared_files": [],
       "same_category": false
     },
     {
       "a": "semver-string-format",
       "b": "string-collapse-whitespace",
-      "similarity": 0.1043,
+      "similarity": 0.1112,
       "shared_files": [
         "packages/zod/src/v4/classic/schemas.ts",
         "packages/zod/src/v4/core/api.ts"
@@ -94,7 +94,7 @@
       "same_category": false
     }
   ],
-  "max_similarity": 0.2542,
+  "max_similarity": 0.2428,
   "distinct_categories": 5,
   "distinct_subsystems": 5,
   "categories": {
