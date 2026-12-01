@@ -18,7 +18,17 @@ Built for Track 1 (Coding Task Factory) of the Innodata Hackathon 2026.
 
 All five start from zod `v4.5.4` (`e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653`), where all 7847 existing tests pass. None of the features exists in that release or on zod's `main` branch as of 1 Dec 2026, and the pipeline checks that again on every run.
 
-Validation results are in [docs/VALIDATION.md](docs/VALIDATION.md). The design is explained in [docs/TECHNICAL.md](docs/TECHNICAL.md).
+Current results (details in [docs/VALIDATION.md](docs/VALIDATION.md)):
+
+| Task | Fail to pass | Pass to pass | nop | oracle | Mutants killed |
+|---|---|---|---|---|---|
+| `semver-string-format` | 106 | 7847 | 0.0 | 1.0 | 12 of 12 |
+| `array-unique-check` | 63 | 7847 | 0.0 | 1.0 | 11 of 12 (the survivor is equivalent) |
+| `enum-case-insensitive` | 48 | 7847 | 0.0 | 1.0 | 12 of 12 |
+| `string-collapse-whitespace` | 51 | 7847 | 0.0 | 1.0 | 12 of 12 |
+| `from-json-schema-dependent-required` | 36 | 7847 | 0.0 | 1.0 | 12 of 12 |
+
+Largest pairwise similarity between tasks: 0.24 (gate 0.40), five categories, five subsystems. The design is explained in [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
 ## Quick start for judges
 
