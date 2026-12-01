@@ -6,6 +6,10 @@ const VALID = [
   "0.0.0",
   "1.2.3",
   "10.20.30",
+  "0.0.1",
+  "2.3.14",
+  "1.0.0-1",
+  "1.0.0-19.12",
   "1.0.0-alpha",
   "1.0.0-alpha.1",
   "1.0.0-0.3.7",
@@ -46,6 +50,13 @@ test.each(VALID)("z.semver() accepts %s", (value) => {
 
 test.each(INVALID)("z.semver() rejects %j", (value) => {
   expect(z.semver().safeParse(value).success).toBe(false);
+});
+
+test("a failed semver check does not stop later checks, like other string formats", () => {
+  const codes = (r: { error?: z.ZodError }) => r.error!.issues.map((i) => i.code);
+  expect(codes(z.string().semver().max(3).safeParse("not semver"))).toEqual(["invalid_format", "too_big"]);
+  expect(codes(z.semver().max(3).safeParse("not semver"))).toEqual(["invalid_format", "too_big"]);
+  expect(codes(z.string().email().max(3).safeParse("not semver"))).toEqual(["invalid_format", "too_big"]);
 });
 
 test("z.semver() rejects non-string input", () => {

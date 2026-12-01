@@ -54,6 +54,12 @@ test("only the missing dependency is reported", () => {
   expect(result.error!.issues.map((i) => i.path)).toEqual([["billing_address"]]);
 });
 
+test("a present dependency does not hide a later missing one", () => {
+  const schema = z.fromJSONSchema(payment as any);
+  const result = schema.safeParse({ name: "a", credit_card: "4", billing_address: "x" });
+  expect(result.error!.issues.map((i) => i.path)).toEqual([["cvv"]]);
+});
+
 test("present with undefined or null counts as present", () => {
   const schema = z.fromJSONSchema({
     type: "object",
@@ -80,6 +86,16 @@ test("other object issues are still reported in the same parse", () => {
   const paths = result.error!.issues.map((i) => i.path.join("."));
   expect(paths).toContain("name");
   expect(paths).toContain("cvv");
+});
+
+test("issues do not abort refinements of an enclosing schema", () => {
+  const inner = z.fromJSONSchema({ type: "object", dependentRequired: { a: ["b"] } } as any);
+  const outer = z.object({ card: inner }).refine(() => false, "outer rule");
+  const result = outer.safeParse({ card: { a: 1 } });
+  expect(result.error!.issues.map((i) => [i.message, i.path])).toEqual([
+    ['Property "b" is required when "a" is present', ["card", "b"]],
+    ["outer rule", []],
+  ]);
 });
 
 test("presence is judged on the input, before property defaults", () => {
@@ -132,7 +148,14 @@ test("works through $defs and $ref", () => {
 
 test("invalid dependentRequired values throw an error naming the keyword", () => {
   for (const bad of [["a"], "a", { a: "b" }, { a: [1] }, { a: null }]) {
-    expect(() => z.fromJSONSchema({ type: "object", dependentRequired: bad } as any)).toThrow(/dependentRequired/);
+    let message = "";
+    try {
+      z.fromJSONSchema({ type: "object", dependentRequired: bad } as any);
+    } catch (e) {
+      message = (e as Error).message;
+    }
+    expect(message).toMatch(/dependentRequired/);
+    expect(message).not.toMatch(/not supported/);
   }
 });
 
