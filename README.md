@@ -55,6 +55,7 @@ and then prints a table of rewards. The first build of the task image takes a fe
 
 ```bash
 make test       # unit tests for the pipeline
+make manifest   # shipped packages match tasks/MANIFEST.json
 make all        # prepare, mine, build, harbor, mutate, vary, report
 ```
 

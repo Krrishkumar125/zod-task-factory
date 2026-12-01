@@ -1,12 +1,15 @@
 PY ?= python3
 
-.PHONY: setup test prepare mine build harbor mutate vary report all judge lint
+.PHONY: setup test manifest prepare mine build harbor mutate vary report all judge lint
 
 setup:            ## install the pipeline and Harbor into .venv
 	$(PY) -m venv .venv && .venv/bin/pip install -q -e ".[dev,harbor]"
 
 test:             ## unit tests for the pipeline itself
 	$(PY) -m pytest -q
+
+manifest:         ## shipped packages match tasks/MANIFEST.json
+	$(PY) scripts/check_manifest.py
 
 prepare:          ## clone zod, pin the base commit, install, baseline run
 	$(PY) -m taskfactory prepare
