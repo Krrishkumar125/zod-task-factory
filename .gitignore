@@ -1,0 +1,8 @@
+.work/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+jobs/
+validation/harbor-jobs/
+*.egg-info/

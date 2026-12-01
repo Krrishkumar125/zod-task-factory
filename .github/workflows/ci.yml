@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      harbor:
+        description: "Run the Harbor nop/oracle matrix on every task (slow, needs Docker)"
+        type: boolean
+        default: false
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: pip install pytest
+      - run: python -m pytest -q
+
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "harbor==0.25.*"
+      - name: Manifest matches the shipped packages
+        run: python scripts/check_manifest.py
+      - name: Harbor static checks
+        run: for t in tasks/*/; do harbor lint "$t"; done
+
+  harbor-matrix:
+    if: github.event_name == 'workflow_dispatch' && inputs.harbor
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "harbor==0.25.*"
+      - name: nop and oracle for every task
+        run: |
+          for t in tasks/*/; do
+            name=$(basename "$t")
+            harbor run -p "$t" -a nop -k 1 -o "jobs/$name/nop" --no-delete -y
+            harbor run -p "$t" -a oracle -k 1 -o "jobs/$name/oracle" --no-delete -y
+          done
+          python scripts/rewards.py jobs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harbor-jobs
+          path: jobs/**/verifier/*

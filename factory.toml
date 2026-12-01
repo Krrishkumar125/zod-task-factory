@@ -1,0 +1,27 @@
+# Inputs for one factory run. Everything the pipeline does is derived from this file and the blueprints.
+
+[repo]
+name = "colinhacks/zod"
+url = "https://github.com/colinhacks/zod.git"
+base_ref = "v4.5.4"
+base_commit = "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653"
+upstream_ref = "main"
+license = "MIT"
+profile = "zod"
+
+[docker]
+# Pinned by digest so every judge builds the same image.
+base_image = "node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"
+
+[paths]
+work = ".work"
+blueprints = "blueprints"
+tasks = "tasks"
+validation = "validation"
+
+[gates]
+# Share of mutants of the reference solution that the feature tests must catch.
+min_mutation_score = 0.85
+# Highest allowed similarity between any two tasks (0 = nothing shared, 1 = identical).
+max_pair_similarity = 0.40
+max_mutants_per_task = 12
