@@ -47,11 +47,16 @@ Vitest runs zod's tests three times: runtime, type check, and again with compile
 
 1. `git checkout <base> -- '*.test.ts' <vitest configs> <test setup scripts>` puts every existing test back, so editing tests cannot help.
 2. Feature tests are copied to their repository paths.
-3. `pnpm build`, because two existing test files check the built bundles and fail when the build is older than the source.
+3. `pnpm build`, then the output timestamps are refreshed, because two existing test files check the built bundles and reject a build older than any file under `src` (the build tool leaves unchanged outputs untouched).
 4. `pnpm exec vitest run --reporter=/tests/reporter.mjs`.
 5. `grade.mjs`: any failing pass_to_pass test, or any error vitest reports outside a test (such as a type error in library source), gives 0.0; otherwise the share of passing fail_to_pass tests. No report means a crash, and no reward is written (Harbor shows null).
 
-Nothing in steps 1 to 5 uses the network; dependencies are installed when the image is built.
+Nothing in steps 1 to 5 uses the network; dependencies are installed when the image is built, and `task.toml` sets the verifier to `no-network` so Harbor enforces it.
+
+### Sandbox settings
+
+- The agent runs as the unprivileged `node` user, who owns `/app`. The verifier runs as root, so it can restore protected files whatever the agent did.
+- The verifier shares the agent's container (`environment_mode = "shared"`), because grading needs the agent's working tree and its build. Tampering is handled by step 1 (protected files restored from the base commit) and by the hidden tests, which the agent never sees. `harbor lint` passes every other rule, including `root-agent`; CI runs it with only `shared-verifier` ignored.
 
 ## 4. Task variation strategy
 
@@ -75,7 +80,7 @@ For each task the mutator lists every applicable one-line change on the added li
 
 - Judges run Linux containers with Docker and can reach GitHub and the npm registry while building the image. The image fetches only the single base commit.
 - The `node:24-bookworm-slim` image is pinned by digest; zod's `.nvmrc` asks for Node 24.
-- Network mode stays `public` so that real coding agents can reach their own services; the tests themselves never use the network.
+- The agent phase keeps network access so that real coding agents can reach their own services; the verifier phase has none.
 - Upstream novelty is checked against zod `main` as fetched at build time; the commit hash is stored in `novelty.json`.
 
 ## 7. Reused components

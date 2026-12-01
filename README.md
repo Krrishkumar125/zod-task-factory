@@ -22,7 +22,7 @@ Validation results are in [docs/VALIDATION.md](docs/VALIDATION.md). The design i
 
 ## Quick start for judges
 
-You need Docker, Python 3.11 or newer, Node 24 and git.
+You need Docker, Python 3.12 or newer (Harbor 0.25 requires it), Node 24 and git. The pipeline itself runs on Python 3.11; only the Harbor stage needs 3.12.
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
