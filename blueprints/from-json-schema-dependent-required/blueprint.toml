@@ -1,0 +1,15 @@
+id = "from-json-schema-dependent-required"
+title = "Support dependentRequired in z.fromJSONSchema"
+category = "interop-import"
+subsystem = "JSON Schema import (fromJSONSchema)"
+difficulty = "medium"
+opportunity = "json-schema-import:dependentRequired"
+public_api = ["z.fromJSONSchema dependentRequired"]
+novelty_probes = ['checkDependentRequired', 'dependentRequired must', 'Handle dependentRequired', 'dependentRequired[^\n]*\.check\(']
+gap_markers = ['dependentRequired are not supported']
+tags = ["json-schema", "interop", "cross-field", "round-trip", "behaviour-change"]
+
+[files]
+spec = "spec.md"
+solution = "solution.patch"
+tests = [{ src = "tests/dependent-required.test.ts", dest = "packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts" }]

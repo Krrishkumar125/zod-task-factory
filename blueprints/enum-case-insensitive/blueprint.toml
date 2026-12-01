@@ -1,0 +1,14 @@
+id = "enum-case-insensitive"
+title = "Case-insensitive matching for enums"
+category = "parse-semantics"
+subsystem = "enum parsing, compiled parser and JSON Schema input mode"
+difficulty = "hard"
+opportunity = "enum-option:caseInsensitive"
+public_api = ["ZodEnum.caseInsensitive", "$ZodEnumDef.caseInsensitive"]
+novelty_probes = ['caseInsensitive', 'case_insensitive']
+tags = ["enum", "canonicalisation", "compiled-parser", "json-schema"]
+
+[files]
+spec = "spec.md"
+solution = "solution.patch"
+tests = [{ src = "tests/enum-case-insensitive.test.ts", dest = "packages/zod/src/v4/classic/tests/enum-case-insensitive.test.ts" }]

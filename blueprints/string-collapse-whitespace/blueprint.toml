@@ -1,0 +1,14 @@
+id = "string-collapse-whitespace"
+title = "Add a collapseWhitespace string transform"
+category = "output-transform"
+subsystem = "string overwrite transforms"
+difficulty = "easy"
+opportunity = "string-transform:collapseWhitespace"
+public_api = ["ZodString.collapseWhitespace", "z.collapseWhitespace", "zod/mini collapseWhitespace"]
+novelty_probes = ['collapseWhitespace', 'collapse_whitespace']
+tags = ["string", "transform", "normalisation", "zod-mini"]
+
+[files]
+spec = "spec.md"
+solution = "solution.patch"
+tests = [{ src = "tests/collapse-whitespace.test.ts", dest = "packages/zod/src/v4/classic/tests/collapse-whitespace.test.ts" }]

@@ -1,0 +1,14 @@
+id = "semver-string-format"
+title = "Add a SemVer 2.0.0 string format"
+category = "string-format"
+subsystem = "string formats and JSON Schema interop"
+difficulty = "medium"
+opportunity = "string-format:semver"
+public_api = ["z.semver", "ZodString.semver", "zod/mini semver", "ZodSemVer"]
+novelty_probes = ['\bsemver\s*\(', 'ZodSemVer', '"semver"']
+tags = ["string-format", "regex", "json-schema", "zod-mini", "compiled-parser"]
+
+[files]
+spec = "spec.md"
+solution = "solution.patch"
+tests = [{ src = "tests/semver-format.test.ts", dest = "packages/zod/src/v4/classic/tests/semver-format.test.ts" }]

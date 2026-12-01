@@ -1,0 +1,14 @@
+id = "array-unique-check"
+title = "Add a uniqueness check for arrays"
+category = "collection-check"
+subsystem = "array checks and issue reporting"
+difficulty = "medium"
+opportunity = "array-check:unique"
+public_api = ["ZodArray.unique", "z.unique", "zod/mini unique", "$ZodCheckUnique"]
+novelty_probes = ['\b_unique\b', 'ZodCheckUnique', 'check: "unique"', '\.unique\(']
+tags = ["array", "check", "deep-equality", "issue-paths", "zod-mini"]
+
+[files]
+spec = "spec.md"
+solution = "solution.patch"
+tests = [{ src = "tests/array-unique.test.ts", dest = "packages/zod/src/v4/classic/tests/array-unique.test.ts" }]
