@@ -1,0 +1,7 @@
+{
+  "array-unique-check": "118138b8881b79f5a029779d5d42803bfeb5f1ca521d8a96b3e770198e488341",
+  "enum-case-insensitive": "83a26ade5d567e0a07f46047d1b09ba151e1fe0c157a6a9bd20027218a2dad34",
+  "from-json-schema-dependent-required": "ab6101cf98e9ce980830afd4542b8315b8650611894238174512a9592391c9f4",
+  "semver-string-format": "1552bce0b41e0ed3fd9ec13b4715e48ca6802fb5381fe41f173378217ab65e12",
+  "string-collapse-whitespace": "ba3a4b159971e28e16488d835136383afa20a644bf0c0f0b7b5e2603e401fcd8"
+}

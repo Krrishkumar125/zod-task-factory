@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/nop",
+    "seconds": 60.3,
+    "exit_code": 0
+  },
+  "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/oracle",
+    "seconds": 62.0,
+    "exit_code": 0
+  }
+}

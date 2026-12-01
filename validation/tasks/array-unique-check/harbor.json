@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/array-unique-check/nop",
+    "seconds": 86.5,
+    "exit_code": 0
+  },
+  "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/array-unique-check/oracle",
+    "seconds": 60.0,
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/string-collapse-whitespace/nop",
+    "seconds": 84.2,
+    "exit_code": 0
+  },
+  "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/string-collapse-whitespace/oracle",
+    "seconds": 64.0,
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,152 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df6..de0fa407 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -2053,6 +2053,8 @@ export interface ZodEnum<
+     values: U,
+     params?: string | core.$ZodEnumParams
+   ): ZodEnum<util.Flatten<Omit<T, U[number]>>>;
++  /** Returns a copy that also accepts string members written in any letter case, and outputs the member as declared. */
++  caseInsensitive(): ZodEnum<T>;
+ }
+ export const ZodEnum: core.$constructor<ZodEnum> = /*@__PURE__*/ core.$constructor("ZodEnum", (inst, def) => {
+   core.$ZodEnum.init(inst, def);
+@@ -2064,6 +2066,8 @@ export const ZodEnum: core.$constructor<ZodEnum> = /*@__PURE__*/ core.$construct
+ 
+   const keys = new Set(Object.keys(def.entries));
+ 
++  inst.caseInsensitive = () => new ZodEnum({ ...def, caseInsensitive: true }) as any;
++
+   inst.extract = (values, params) => {
+     const newEntries: Record<string, any> = {};
+     for (const value of values) {
+diff --git a/packages/zod/src/v4/core/compile.ts b/packages/zod/src/v4/core/compile.ts
+index 0a44286f..0f870d1e 100644
+--- a/packages/zod/src/v4/core/compile.ts
++++ b/packages/zod/src/v4/core/compile.ts
+@@ -1528,6 +1528,16 @@ function generateEnumCheck(doc: Doc, ctx: CompileContext, schema: SomeType, acce
+     throw new ZodCompileUnsupportedError("enum schema without enumerated values");
+   }
+   const enumSet = addConstant(ctx, values);
++  if ((schema._zod.def as { caseInsensitive?: boolean }).caseInsensitive) {
++    // Same lookup as the runtime: an exact member wins, otherwise a string input is matched on its lower-cased form and replaced by the member it folds to.
++    const folded = addConstant(ctx, util.caseFoldEnumValues([...values] as util.Primitive[]));
++    const out = newVar(ctx);
++    doc.write(`let ${out} = ${accessor};`);
++    doc.write(
++      `if (!${enumSet}.has(${out})) { if (typeof ${out} === "string" && ${folded}.has(${out}.toLowerCase())) ${out} = ${folded}.get(${out}.toLowerCase()); else return INVALID; }`
++    );
++    return out;
++  }
+   doc.write(`if (!${enumSet}.has(${accessor})) return INVALID;`);
+   return accessor;
+ }
+diff --git a/packages/zod/src/v4/core/json-schema-processors.ts b/packages/zod/src/v4/core/json-schema-processors.ts
+index e69f9073..30f7231b 100644
+--- a/packages/zod/src/v4/core/json-schema-processors.ts
++++ b/packages/zod/src/v4/core/json-schema-processors.ts
+@@ -17,7 +17,7 @@ import {
+   initializeContext,
+   process,
+ } from "./to-json-schema.js";
+-import { assignProp, getEnumValues } from "./util.js";
++import { assignProp, escapeRegex, getEnumValues } from "./util.js";
+ 
+ const formatMap: Partial<Record<checks.$ZodStringFormats, string | undefined>> = {
+   guid: "uuid",
+@@ -156,6 +156,16 @@ export const dateProcessor: Processor<schemas.$ZodDate> = (schema, ctx, json, pa
+   handleUnrepresentable(schema, ctx, json, params, "Date cannot be represented in JSON Schema");
+ };
+ 
++function caseInsensitivePattern(value: string): string {
++  let out = "";
++  for (const char of value) {
++    const lower = char.toLowerCase();
++    const upper = char.toUpperCase();
++    out += lower !== upper && lower.length === 1 && upper.length === 1 ? `[${lower}${upper}]` : escapeRegex(char);
++  }
++  return out;
++}
++
+ export const enumProcessor: Processor<schemas.$ZodEnum> = (schema, _ctx, json, _params) => {
+   const def = schema._zod.def as schemas.$ZodEnumDef;
+   const values = getEnumValues(def.entries);
+@@ -166,6 +176,13 @@ export const enumProcessor: Processor<schemas.$ZodEnum> = (schema, _ctx, json, _
+     return;
+   }
+ 
++  // An input schema for a case-insensitive string enum must accept every letter case, which `enum` cannot say, so it becomes a pattern with a two-case class per letter.
++  if (def.caseInsensitive && _ctx.io === "input" && values.every((v) => typeof v === "string")) {
++    json.type = "string";
++    json.pattern = `^(?:${(values as string[]).map(caseInsensitivePattern).join("|")})$`;
++    return;
++  }
++
+   // Number enums can have both string and number values
+   if (values.every((v) => typeof v === "number")) json.type = "number";
+   if (values.every((v) => typeof v === "string")) json.type = "string";
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 893ff942..5b5a7fe8 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -3486,6 +3486,8 @@ export type $InferEnumInput<T extends util.EnumLike> = T[keyof T] & {};
+ export interface $ZodEnumDef<T extends util.EnumLike = util.EnumLike> extends $ZodTypeDef {
+   type: "enum";
+   entries: T;
++  /** When true, a string input matches a string member that differs only in letter case, and parses to that member. */
++  caseInsensitive?: boolean | undefined;
+ }
+ 
+ export interface $ZodEnumInternals<
+@@ -3520,11 +3522,20 @@ export const $ZodEnum: core.$constructor<$ZodEnum> = /*@__PURE__*/ core.$constru
+     patternValues.length ? `^(${patternValues.map((o) => util.escapeRegex(o.toString())).join("|")})$` : "^[^\\s\\S]$"
+   );
+ 
++  const folded = def.caseInsensitive ? util.caseFoldEnumValues(values) : undefined;
++
+   inst._zod.parse = (payload, _ctx) => {
+     const input = payload.value;
+     if (valuesSet.has(input)) {
+       return payload;
+     }
++    if (folded && typeof input !== "string") {
++      const canonical = folded.get(input.toLowerCase());
++      if (canonical !== undefined) {
++        payload.value = canonical;
++        return payload;
++      }
++    }
+     payload.issues.push({
+       code: "invalid_value",
+ 
+diff --git a/packages/zod/src/v4/core/util.ts b/packages/zod/src/v4/core/util.ts
+index 747494ab..491d17d1 100644
+--- a/packages/zod/src/v4/core/util.ts
++++ b/packages/zod/src/v4/core/util.ts
+@@ -897,6 +897,26 @@ export function attachSchema(issues: errors.$ZodRawIssue[], start: number, inst:
+   }
+ }
+ 
++/**
++ * Maps the lower-cased form of every string member to the member itself, for case-insensitive enums.
++ * Throws when two members differ only in letter case, because an input could then match either one.
++ */
++export function caseFoldEnumValues(values: readonly Primitive[]): Map<string, string> {
++  const folded = new Map<string, string>();
++  for (const value of values) {
++    if (typeof value !== "string") continue;
++    const key = value.toLowerCase();
++    const existing = folded.get(key);
++    if (existing !== undefined && existing !== value) {
++      throw new Error(
++        `Enum members "${existing}" and "${value}" differ only in letter case, so caseInsensitive() cannot tell them apart`
++      );
++    }
++    folded.set(key, value);
++  }
++  return folded;
++}
++
+ export function finalizeIssue(
+   iss: errors.$ZodRawIssue,
+   ctx: schemas.ParseContextInternal | undefined,

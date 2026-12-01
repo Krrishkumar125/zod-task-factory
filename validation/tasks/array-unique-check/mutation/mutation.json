@@ -1,0 +1,154 @@
+{
+  "task": "array-unique-check",
+  "mutants": 12,
+  "killed": 8,
+  "score": 0.6667,
+  "survivors": [
+    {
+      "index": 3,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "return `i:${value}`;",
+      "mutated": "return undefined as any;",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 4,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "return `b:${value}`;",
+      "mutated": "return undefined as any;",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 5,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "return \"u\";",
+      "mutated": "return undefined as any;",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 11,
+      "operator": "drop-sort",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "const keys = Object.keys(record).sort();",
+      "mutated": "const keys = Object.keys(record);",
+      "status": "survived",
+      "failing_tests": 0
+    }
+  ],
+  "all": [
+    {
+      "index": 0,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/classic/schemas.ts",
+      "line": "return this.check(checks.unique(params as never));",
+      "mutated": "return undefined as any;",
+      "status": "killed",
+      "failing_tests": 36
+    },
+    {
+      "index": 1,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "return `s:${JSON.stringify(value)}`;",
+      "mutated": "return undefined as any;",
+      "status": "killed",
+      "failing_tests": 6
+    },
+    {
+      "index": 2,
+      "operator": "flip-equality",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "return Number.isNaN(value) ? \"n:NaN\" : `n:${value === 0 ? 0 : value}`;",
+      "mutated": "return Number.isNaN(value) ? \"n:NaN\" : `n:${value !== 0 ? 0 : value}`;",
+      "status": "killed",
+      "failing_tests": 12
+    },
+    {
+      "index": 3,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "return `i:${value}`;",
+      "mutated": "return undefined as any;",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 4,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "return `b:${value}`;",
+      "mutated": "return undefined as any;",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 5,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "return \"u\";",
+      "mutated": "return undefined as any;",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 6,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "return identityKey(value, refs);",
+      "mutated": "return undefined as any;",
+      "status": "killed",
+      "failing_tests": 2
+    },
+    {
+      "index": 7,
+      "operator": "flip-equality",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "if (value === null) return \"null\";",
+      "mutated": "if (value !== null) return \"null\";",
+      "status": "killed",
+      "failing_tests": 10
+    },
+    {
+      "index": 8,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "if (value instanceof Date) return `d:${value.getTime()}`;",
+      "mutated": "if (value instanceof Date) return undefined as any;",
+      "status": "killed",
+      "failing_tests": 2
+    },
+    {
+      "index": 9,
+      "operator": "flip-inequality",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "if (!isArray && proto !== Object.prototype && proto !== null) return identityKey(value, refs);",
+      "mutated": "if (!isArray && proto === Object.prototype && proto !== null) return identityKey(value, refs);",
+      "status": "killed",
+      "failing_tests": 8
+    },
+    {
+      "index": 10,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "if (isArray) return `a[${(value as unknown[]).map((v) => uniqueKey(v, refs, stack)).join(\",\")}]`;",
+      "mutated": "if (isArray) return undefined as any;",
+      "status": "killed",
+      "failing_tests": 2
+    },
+    {
+      "index": 11,
+      "operator": "drop-sort",
+      "file": "packages/zod/src/v4/core/checks.ts",
+      "line": "const keys = Object.keys(record).sort();",
+      "mutated": "const keys = Object.keys(record);",
+      "status": "survived",
+      "failing_tests": 0
+    }
+  ]
+}

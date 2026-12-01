@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = []
+
+[metadata]
+task_id = "string-collapse-whitespace"
+title = "Add a collapseWhitespace string transform"
+category = "output-transform"
+subsystem = "string overwrite transforms"
+difficulty = "easy"
+task_type = "feature"
+repository = "colinhacks/zod"
+repository_url = "https://github.com/colinhacks/zod.git"
+base_ref = "v4.5.4"
+base_commit = "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653"
+license = "MIT"
+language = "TypeScript"
+test_runner = "vitest"
+public_api = ["ZodString.collapseWhitespace", "z.collapseWhitespace", "zod/mini collapseWhitespace"]
+tags = ["string", "transform", "normalisation", "zod-mini"]
+fail_to_pass_count = 51
+pass_to_pass_count = 7847
+generated_by = "taskfactory 0.1.0"
+blueprint_source = "catalog"
+blueprint_sha256 = "95f244dc9d948f7f6d4ae9eebb209f9334c5b3c3d1b2966779b5c2acf943423e"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1800.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

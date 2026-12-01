@@ -1,0 +1,183 @@
+diff --git a/packages/zod/src/v4/classic/checks.ts b/packages/zod/src/v4/classic/checks.ts
+index fdc7c6ba..70d4e649 100644
+--- a/packages/zod/src/v4/classic/checks.ts
++++ b/packages/zod/src/v4/classic/checks.ts
+@@ -14,6 +14,7 @@ export {
+   _maxLength as maxLength,
+   _minLength as minLength,
+   _length as length,
++  _unique as unique,
+   _regex as regex,
+   _lowercase as lowercase,
+   _uppercase as uppercase,
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df6..636ddd13 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1469,6 +1469,8 @@ export interface ZodArray<T extends core.SomeType = core.$ZodType>
+   nonempty(params?: string | core.$ZodCheckMinLengthParams): this;
+   max(maxLength: number, params?: string | core.$ZodCheckMaxLengthParams): this;
+   length(len: number, params?: string | core.$ZodCheckLengthEqualsParams): this;
++  /** Rejects arrays that contain the same item twice. Pass `by` to compare a derived value instead of the whole item. */
++  unique(params?: string | core.$ZodCheckUniqueParams<core.output<T>>): this;
+ 
+   unwrap(): T;
+   "~standard": ZodStandardSchemaWithJSON<this>;
+@@ -1496,6 +1498,9 @@ export const ZodArray: core.$constructor<ZodArray> = /*@__PURE__*/ core.$constru
+     length(n, params) {
+       return this.check(checks.length(n, params));
+     },
++    unique(params) {
++      return this.check(checks.unique(params as never));
++    },
+     unwrap() {
+       return this.element;
+     },
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 48c26d45..1934de43 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -1018,6 +1018,18 @@ export function _maxLength(
+   return ch;
+ }
+ 
++export type $ZodCheckUniqueParams<T = unknown> = CheckParams<checks.$ZodCheckUnique, "by" | "when"> & {
++  /** Compare the value this function returns instead of the whole item. */
++  by?: ((item: T) => unknown) | undefined;
++};
++// @__NO_SIDE_EFFECTS__
++export function _unique<T = unknown>(params?: string | $ZodCheckUniqueParams<T>): checks.$ZodCheckUnique<T> {
++  return new checks.$ZodCheckUnique({
++    check: "unique",
++    ...util.normalizeParams(params),
++  } as checks.$ZodCheckUniqueDef) as checks.$ZodCheckUnique<T>;
++}
++
+ export type $ZodCheckMinLengthParams = CheckParams<checks.$ZodCheckMinLength, "minimum" | "when">;
+ // @__NO_SIDE_EFFECTS__
+ export function _minLength(
+diff --git a/packages/zod/src/v4/core/checks.ts b/packages/zod/src/v4/core/checks.ts
+index c98cd9c0..a1119e21 100644
+--- a/packages/zod/src/v4/core/checks.ts
++++ b/packages/zod/src/v4/core/checks.ts
+@@ -1279,6 +1279,98 @@ export const $ZodCheckOverwrite: core.$constructor<$ZodCheckOverwrite> = /*@__PU
+ //     };
+ //   });
+ 
++/////////////////////////////////
++/////    $ZodCheckUnique    /////
++/////////////////////////////////
++export interface $ZodCheckUniqueDef<T = unknown> extends $ZodCheckDef {
++  check: "unique";
++  /** Maps each item to the value that is compared. Defaults to the item itself. */
++  by?: ((item: T) => unknown) | undefined;
++}
++
++export interface $ZodCheckUniqueInternals<T = unknown> extends $ZodCheckInternals<T[]> {
++  def: $ZodCheckUniqueDef<T>;
++  issc: errors.$ZodIssueCustom;
++}
++
++export interface $ZodCheckUnique<T = unknown> extends $ZodCheck<T[]> {
++  _zod: $ZodCheckUniqueInternals<T>;
++}
++
++// Encodes a value as a string so that deeply equal values get the same key. Primitives follow SameValueZero (NaN equals NaN, 0 equals -0), arrays compare item by item, plain objects compare key by key in any order, Dates compare by time, and every other object (Map, Set, class instance, function, symbol) compares by identity.
++function uniqueKey(value: unknown, refs: Map<unknown, number>, stack: Set<unknown>): string {
++  switch (typeof value) {
++    case "string":
++      return `s:${JSON.stringify(value)}`;
++    case "number":
++      return Number.isNaN(value) ? "n:NaN" : `n:${value === 0 ? 0 : value}`;
++    case "bigint":
++      return `i:${value}`;
++    case "boolean":
++      return undefined as any;
++    case "undefined":
++      return "u";
++    case "symbol":
++    case "function":
++      return identityKey(value, refs);
++  }
++  if (value === null) return "null";
++  if (value instanceof Date) return `d:${value.getTime()}`;
++  const proto = Object.getPrototypeOf(value);
++  const isArray = Array.isArray(value);
++  if (!isArray && proto !== Object.prototype && proto !== null) return identityKey(value, refs);
++  if (stack.has(value)) throw new Error("unique() cannot compare circular values");
++  stack.add(value);
++  try {
++    if (isArray) return `a[${(value as unknown[]).map((v) => uniqueKey(v, refs, stack)).join(",")}]`;
++    const record = value as Record<string, unknown>;
++    const keys = Object.keys(record).sort();
++    return `o{${keys.map((k) => `${JSON.stringify(k)}:${uniqueKey(record[k], refs, stack)}`).join(",")}}`;
++  } finally {
++    stack.delete(value);
++  }
++}
++
++function identityKey(value: unknown, refs: Map<unknown, number>): string {
++  let id = refs.get(value);
++  if (id === undefined) {
++    id = refs.size;
++    refs.set(value, id);
++  }
++  return `r:${id}`;
++}
++
++export const $ZodCheckUnique: core.$constructor<$ZodCheckUnique> = /*@__PURE__*/ core.$constructor(
++  "$ZodCheckUnique",
++  (inst, def) => {
++    $ZodCheck.init(inst, def);
++
++    inst._zod.check = (payload) => {
++      const input = payload.value;
++      if (!Array.isArray(input)) return;
++      const firstIndex = new Map<string, number>();
++      const refs = new Map<unknown, number>();
++      for (let i = 0; i < input.length; i++) {
++        const key = uniqueKey(def.by ? def.by(input[i]) : input[i], refs, new Set());
++        const first = firstIndex.get(key);
++        if (first === undefined) {
++          firstIndex.set(key, i);
++          continue;
++        }
++        payload.issues.push({
++          code: "custom",
++          message: def.error ? undefined : "Duplicate item",
++          params: { reason: "duplicate", firstIndex: first },
++          path: [i],
++          input: input[i],
++          inst,
++          continue: !def.abort,
++        } as never);
++      }
++    };
++  }
++);
++
+ export type $ZodChecks =
+   | $ZodCheckLessThan
+   | $ZodCheckGreaterThan
+@@ -1294,7 +1386,8 @@ export type $ZodChecks =
+   | $ZodCheckStringFormat
+   | $ZodCheckProperty
+   | $ZodCheckMimeType
+-  | $ZodCheckOverwrite;
++  | $ZodCheckOverwrite
++  | $ZodCheckUnique;
+ 
+ export type $ZodStringFormatChecks =
+   | $ZodCheckRegex
+diff --git a/packages/zod/src/v4/mini/checks.ts b/packages/zod/src/v4/mini/checks.ts
+index a0353f75..d34eda4e 100644
+--- a/packages/zod/src/v4/mini/checks.ts
++++ b/packages/zod/src/v4/mini/checks.ts
+@@ -16,6 +16,7 @@ export {
+   _maxLength as maxLength,
+   _minLength as minLength,
+   _length as length,
++  _unique as unique,
+   _regex as regex,
+   _lowercase as lowercase,
+   _uppercase as uppercase,

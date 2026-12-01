@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "fail_to_pass": 48,
+  "pass_to_pass": 7847,
+  "non_discriminating": [
+    "compile-mode|runtime|packages/zod/src/v4/classic/tests/enum-case-insensitive.test.ts::toJSONSchema input mode for a plain enum is unchanged",
+    "zod|runtime|packages/zod/src/v4/classic/tests/enum-case-insensitive.test.ts::toJSONSchema input mode for a plain enum is unchanged",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/enum-case-insensitive.test.ts::toJSONSchema input mode for a plain enum is unchanged"
+  ],
+  "feature_failing_after": [],
+  "broken_regressions": [],
+  "superseded": [],
+  "unhandled": []
+}

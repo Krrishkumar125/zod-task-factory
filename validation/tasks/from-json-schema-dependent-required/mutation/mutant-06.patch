@@ -1,0 +1,107 @@
+diff --git a/packages/zod/src/v4/classic/from-json-schema.ts b/packages/zod/src/v4/classic/from-json-schema.ts
+index 97dda8da..e6a896d1 100644
+--- a/packages/zod/src/v4/classic/from-json-schema.ts
++++ b/packages/zod/src/v4/classic/from-json-schema.ts
+@@ -89,6 +89,7 @@ const RECOGNIZED_KEYS = /*@__PURE__*/ new Set([
+   "contentEncoding",
+   "contentMediaType",
+   "contentSchema",
++  "dependentRequired",
+   // Unsupported (error-throwing)
+   "unevaluatedItems",
+   "unevaluatedProperties",
+@@ -96,7 +97,6 @@ const RECOGNIZED_KEYS = /*@__PURE__*/ new Set([
+   "then",
+   "else",
+   "dependentSchemas",
+-  "dependentRequired",
+   // OpenAPI
+   "nullable",
+   "readOnly",
+@@ -193,6 +193,48 @@ function getTupleRest(restSchema: JSONSchema._JSONSchema | undefined, ctx: Conve
+   return convertSchema(restSchema, ctx);
+ }
+ 
++/**
++ * Enforces `dependentRequired`: when the instance is an object that has one of the listed properties,
++ * every property that one depends on must be present too. Like `checkPropertyNames`, this inspects the
++ * instance the caller passed in, not the object schema's output, because a property `default` can add
++ * keys the instance never had.
++ */
++function checkDependentRequired(schema: ZodType, dependencies: Record<string, string[]>): ZodType {
++  const guard = z
++    .transform((value: unknown) => value)
++    .check((payload) => {
++      const value = payload.value;
++      if (typeof value !== "object" || value === null || Array.isArray(value)) return;
++      for (const [property, required] of Object.entries(dependencies)) {
++        if (!Object.prototype.hasOwnProperty.call(value, property)) continue;
++        for (const dependency of required) {
++          if (Object.prototype.hasOwnProperty.call(value, dependency)) continue;
++          payload.issues.push({
++            code: "custom",
++            message: `Property "${dependency}" is required when "${property}" is present`,
++            params: { keyword: "dependentRequired", property, dependency },
++            input: value,
++            path: [dependency],
++            continue: true,
++          });
++        }
++      }
++    });
++  return guard.pipe(schema);
++}
++
++function readDependentRequired(value: unknown): Record<string, string[]> {
++  const valid =
++    typeof value === "object" &&
++    value === null &&
++    !Array.isArray(value) &&
++    Object.values(value).every((deps) => Array.isArray(deps) && deps.every((dep) => typeof dep === "string"));
++  if (!valid) {
++    throw new Error("dependentRequired must map each property name to an array of property names");
++  }
++  return value as Record<string, string[]>;
++}
++
+ // the RFC 3339 full-time keyword, narrower than `z.iso.time()`; local because sharing it via `timeSource` pins that builder into every bundle (+139 B gzipped on a mini `z.boolean()`)
+ const fullTime = /^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/;
+ 
+@@ -214,8 +256,8 @@ function convertBaseSchema(schema: JSONSchema.JSONSchema, ctx: ConversionContext
+   if (schema.if !== undefined || schema.then !== undefined || schema.else !== undefined) {
+     throw new Error("Conditional schemas (if/then/else) are not supported");
+   }
+-  if (schema.dependentSchemas !== undefined || schema.dependentRequired !== undefined) {
+-    throw new Error("dependentSchemas and dependentRequired are not supported");
++  if (schema.dependentSchemas !== undefined) {
++    throw new Error("dependentSchemas is not supported");
+   }
+ 
+   // Handle $ref
+@@ -634,6 +676,14 @@ function convertSchema(schema: JSONSchema.JSONSchema | boolean, ctx: ConversionC
+     }
+   }
+ 
++  // Handle dependentRequired - it only constrains objects, so other instances pass through untouched
++  if (schema.dependentRequired !== undefined) {
++    const dependencies = readDependentRequired(schema.dependentRequired);
++    if (Object.values(dependencies).some((deps) => deps.length > 0)) {
++      baseSchema = checkDependentRequired(baseSchema, dependencies);
++    }
++  }
++
+   // Handle nullable (OpenAPI 3.0)
+   if (schema.nullable === true && ctx.version === "openapi-3.0") {
+     baseSchema = z.nullable(baseSchema);
+@@ -671,6 +721,11 @@ function convertSchema(schema: JSONSchema.JSONSchema | boolean, ctx: ConversionC
+     extraMeta.propertyNames = schema.propertyNames;
+   }
+ 
++  // `dependentRequired` is enforced by a guard that `toJSONSchema` cannot read back, so the keyword rides along as metadata to keep the round trip lossless.
++  if (schema.dependentRequired !== undefined && schema.$ref === undefined) {
++    extraMeta.dependentRequired = schema.dependentRequired;
++  }
++
+   for (const key of Object.keys(schema)) {
+     if (!RECOGNIZED_KEYS.has(key)) {
+       assignProp(extraMeta, key, schema[key]);

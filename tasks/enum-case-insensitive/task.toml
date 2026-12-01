@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = []
+
+[metadata]
+task_id = "enum-case-insensitive"
+title = "Case-insensitive matching for enums"
+category = "parse-semantics"
+subsystem = "enum parsing, compiled parser and JSON Schema input mode"
+difficulty = "hard"
+task_type = "feature"
+repository = "colinhacks/zod"
+repository_url = "https://github.com/colinhacks/zod.git"
+base_ref = "v4.5.4"
+base_commit = "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653"
+license = "MIT"
+language = "TypeScript"
+test_runner = "vitest"
+public_api = ["ZodEnum.caseInsensitive", "$ZodEnumDef.caseInsensitive"]
+tags = ["enum", "canonicalisation", "compiled-parser", "json-schema"]
+fail_to_pass_count = 48
+pass_to_pass_count = 7847
+generated_by = "taskfactory 0.1.0"
+blueprint_source = "catalog"
+blueprint_sha256 = "b169f46414fbfeae8fa79b9c33ddbf82d00e198d62d2ce4e08005b1b5c1eccbb"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1800.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

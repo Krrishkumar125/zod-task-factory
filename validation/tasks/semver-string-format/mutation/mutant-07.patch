@@ -1,0 +1,184 @@
+diff --git a/packages/zod/src/v4/classic/from-json-schema.ts b/packages/zod/src/v4/classic/from-json-schema.ts
+index 97dda8da..ee8f24b4 100644
+--- a/packages/zod/src/v4/classic/from-json-schema.ts
++++ b/packages/zod/src/v4/classic/from-json-schema.ts
+@@ -363,6 +363,8 @@ function convertBaseSchema(schema: JSONSchema.JSONSchema, ctx: ConversionContext
+           stringSchema = stringSchema.check(z.cuid2());
+         } else if (format === "ulid") {
+           stringSchema = stringSchema.check(z.ulid());
++        } else if (format === "semver") {
++          stringSchema = stringSchema.check(z.semver());
+         } else if (format === "xid") {
+           stringSchema = stringSchema.check(z.xid());
+         } else if (format === "ksuid") {
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df6..64c16802 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -473,6 +473,8 @@ export interface ZodString extends _ZodString<core.$ZodStringInternals<string>>
+   cuid2(params?: string | core.$ZodCheckCUID2Params): this;
+   /** @deprecated Use `z.ulid()` instead. */
+   ulid(params?: string | core.$ZodCheckULIDParams): this;
++  /** Validates a Semantic Versioning 2.0.0 string. Same as `z.semver()`. */
++  semver(params?: string | core.$ZodCheckSemVerParams): this;
+   /** @deprecated Use `z.base64()` instead. */
+   base64(params?: string | core.$ZodCheckBase64Params): this;
+   /** @deprecated Use `z.base64url()` instead. */
+@@ -561,6 +563,9 @@ export const ZodString: core.$constructor<ZodString> = /*@__PURE__*/ core.$const
+     ulid(params) {
+       return this.check(core._ulid(ZodULID, params));
+     },
++    semver(params) {
++      return this.check(core._semver(ZodSemVer, params));
++    },
+     base64(params) {
+       return this.check(core._base64(ZodBase64, params));
+     },
+@@ -853,6 +858,19 @@ export function ulid(params?: string | core.$ZodULIDParams): ZodULID {
+   return core._ulid(ZodULID, params);
+ }
+ 
++// ZodSemVer
++export interface ZodSemVer extends ZodStringFormat<"semver"> {
++  _zod: core.$ZodSemVerInternals;
++}
++export const ZodSemVer: core.$constructor<ZodSemVer> = /*@__PURE__*/ core.$constructor("ZodSemVer", (inst, def) => {
++  core.$ZodSemVer.init(inst, def);
++  ZodStringFormat.init(inst, def);
++});
++
++export function semver(params?: string | core.$ZodSemVerParams): ZodSemVer {
++  return core._semver(ZodSemVer, params);
++}
++
+ // ZodXID
+ export interface ZodXID extends ZodStringFormat<"xid"> {
+   _zod: core.$ZodXIDInternals;
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 48c26d45..6d862bc5 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -294,6 +294,23 @@ export function _cuid2<T extends schemas.$ZodCUID2>(
+   });
+ }
+ 
++// SemVer
++export type $ZodSemVerParams = StringFormatParams<schemas.$ZodSemVer, "when">;
++export type $ZodCheckSemVerParams = CheckStringFormatParams<schemas.$ZodSemVer, "when">;
++// @__NO_SIDE_EFFECTS__
++export function _semver<T extends schemas.$ZodSemVer>(
++  Class: util.SchemaClass<T>,
++  params?: string | $ZodSemVerParams | $ZodCheckSemVerParams
++): T {
++  return new Class({
++    type: "string",
++    format: "semver",
++    check: "string_format",
++    abort: false,
++    ...util.normalizeParams(params),
++  });
++}
++
+ // ULID
+ export type $ZodULIDParams = StringFormatParams<schemas.$ZodULID, "when">;
+ export type $ZodCheckULIDParams = CheckStringFormatParams<schemas.$ZodULID, "when">;
+diff --git a/packages/zod/src/v4/core/checks.ts b/packages/zod/src/v4/core/checks.ts
+index c98cd9c0..037b0cf8 100644
+--- a/packages/zod/src/v4/core/checks.ts
++++ b/packages/zod/src/v4/core/checks.ts
+@@ -767,6 +767,7 @@ export type $ZodStringFormats =
+   | "cuid"
+   | "cuid2"
+   | "ulid"
++  | "semver"
+   | "xid"
+   | "ksuid"
+   | "datetime"
+diff --git a/packages/zod/src/v4/core/compile.ts b/packages/zod/src/v4/core/compile.ts
+index 0a44286f..e2ae57c4 100644
+--- a/packages/zod/src/v4/core/compile.ts
++++ b/packages/zod/src/v4/core/compile.ts
+@@ -702,6 +702,7 @@ const PATTERN_IS_COMPLETE: Set<string> = new Set([
+   "regex",
+   "starts_with",
+   "time",
++  "semver",
+   "ulid",
+   "uppercase",
+   "uuid",
+diff --git a/packages/zod/src/v4/core/regexes.ts b/packages/zod/src/v4/core/regexes.ts
+index 4713681d..ebe2c310 100644
+--- a/packages/zod/src/v4/core/regexes.ts
++++ b/packages/zod/src/v4/core/regexes.ts
+@@ -8,6 +8,9 @@ import * as util from "./util.js";
+ export const cuid: RegExp = /^[cC][0-9a-z]{6,}$/;
+ export const cuid2: RegExp = /^[0-9a-z]+$/;
+ export const ulid: RegExp = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/;
++/** Semantic Versioning 2.0.0 (https://semver.org), the official recommended pattern without a leading "v". */
++export const semver: RegExp =
++  /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[2-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
+ export const xid: RegExp = /^[0-9a-vA-V]{20}$/;
+ export const ksuid: RegExp = /^[A-Za-z0-9]{27}$/;
+ export const nanoid: RegExp = /^[a-zA-Z0-9_-]{21}$/;
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 893ff942..f1ef7dce 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -725,6 +725,23 @@ export const $ZodULID: core.$constructor<$ZodULID> = /*@__PURE__*/ core.$constru
+   $ZodStringFormat.init(inst, def);
+ });
+ 
++//////////////////////////////   ZodSemVer   //////////////////////////////
++
++export interface $ZodSemVerDef extends $ZodStringFormatDef<"semver"> {}
++export interface $ZodSemVerInternals extends $ZodStringFormatInternals<"semver"> {}
++
++export interface $ZodSemVer extends $ZodType {
++  _zod: $ZodSemVerInternals;
++}
++
++export const $ZodSemVer: core.$constructor<$ZodSemVer> = /*@__PURE__*/ core.$constructor(
++  "$ZodSemVer",
++  (inst, def): void => {
++    def.pattern ??= regexes.semver;
++    $ZodStringFormat.init(inst, def);
++  }
++);
++
+ //////////////////////////////   ZodXID   //////////////////////////////
+ 
+ export interface $ZodXIDDef extends $ZodStringFormatDef<"xid"> {}
+@@ -5007,6 +5024,7 @@ export type $ZodStringFormatTypes =
+   | $ZodCUID
+   | $ZodCUID2
+   | $ZodULID
++  | $ZodSemVer
+   | $ZodXID
+   | $ZodKSUID
+   | $ZodISODateTime
+diff --git a/packages/zod/src/v4/mini/schemas.ts b/packages/zod/src/v4/mini/schemas.ts
+index d4ca9c81..f9d49614 100644
+--- a/packages/zod/src/v4/mini/schemas.ts
++++ b/packages/zod/src/v4/mini/schemas.ts
+@@ -332,6 +332,21 @@ export function ulid(params?: string | core.$ZodULIDParams): ZodMiniULID {
+   return core._ulid(ZodMiniULID, params);
+ }
+ 
++// ZodMiniSemVer
++export interface ZodMiniSemVer extends _ZodMiniString<core.$ZodSemVerInternals> {}
++export const ZodMiniSemVer: core.$constructor<ZodMiniSemVer> = /*@__PURE__*/ core.$constructor(
++  "ZodMiniSemVer",
++  (inst, def) => {
++    core.$ZodSemVer.init(inst, def);
++    ZodMiniStringFormat.init(inst, def);
++  }
++);
++
++// @__NO_SIDE_EFFECTS__
++export function semver(params?: string | core.$ZodSemVerParams): ZodMiniSemVer {
++  return core._semver(ZodMiniSemVer, params);
++}
++
+ // ZodMiniXID
+ export interface ZodMiniXID extends _ZodMiniString<core.$ZodXIDInternals> {
+   // _zod: core.$ZodXIDInternals;

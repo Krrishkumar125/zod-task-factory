@@ -1,0 +1,58 @@
+$ harbor run -p /workspace/innodata/repo/tasks/enum-case-insensitive -a nop -k 1 -o /workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:56 0:00:00
+
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 56s
+Results written to 
+/workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/nop/2026-1
+2-01__13-55-57/result.json
+Inspect results by running `harbor view 
+/workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/nop`
+Share results by running `harbor upload 
+/workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/nop/2026-1
+2-01__13-55-57`
+
+
+[exit 0 in 60.3s]
+$ harbor run -p /workspace/innodata/repo/tasks/enum-case-insensitive -a oracle -k 1 -o /workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/oracle --no-delete -y
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:57 0:00:00
+
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 57s
+Results written to 
+/workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/oracle/202
+6-12-01__13-56-57/result.json
+Inspect results by running `harbor view 
+/workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/oracle`
+Share results by running `harbor upload 
+/workspace/innodata/repo/validation/harbor-jobs/enum-case-insensitive/oracle/202
+6-12-01__13-56-57`
+
+
+[exit 0 in 62.0s]

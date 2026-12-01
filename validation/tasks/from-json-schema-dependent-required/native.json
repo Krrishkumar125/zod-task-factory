@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "fail_to_pass": 30,
+  "pass_to_pass": 7847,
+  "non_discriminating": [
+    "compile-mode|runtime|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::invalid dependentRequired values throw an error naming the keyword",
+    "zod|runtime|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::invalid dependentRequired values throw an error naming the keyword",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::dependentSchemas still throws, naming only dependentSchemas",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::empty dependency lists never fail",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::invalid dependentRequired values throw an error naming the keyword",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::issues follow entry order, then dependency order",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::no longer throws for dependentRequired",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::non-object data is not rejected by the keyword alone",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::only the missing dependency is reported",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::other object issues are still reported in the same parse",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::passes when all dependencies are present",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::passes when the trigger property is absent",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::presence is judged on the input, before property defaults",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::present with undefined or null counts as present",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::reports one issue per missing dependency with path, message and params",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::toJSONSchema round trip keeps dependentRequired",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::works in nested properties and items with prefixed paths",
+    "zod|typecheck|packages/zod/src/v4/classic/tests/from-json-schema-dependent-required.test.ts::works through $defs and $ref"
+  ],
+  "feature_failing_after": [],
+  "broken_regressions": [],
+  "superseded": [],
+  "unhandled": []
+}

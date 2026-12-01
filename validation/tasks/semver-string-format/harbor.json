@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/semver-string-format/nop",
+    "seconds": 160.0,
+    "exit_code": 0
+  },
+  "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "job_dir": "/workspace/innodata/repo/validation/harbor-jobs/semver-string-format/oracle",
+    "seconds": 71.8,
+    "exit_code": 0
+  }
+}

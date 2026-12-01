@@ -1,0 +1,94 @@
+diff --git a/packages/zod/src/v4/classic/checks.ts b/packages/zod/src/v4/classic/checks.ts
+index fdc7c6ba..02d4d97f 100644
+--- a/packages/zod/src/v4/classic/checks.ts
++++ b/packages/zod/src/v4/classic/checks.ts
+@@ -26,6 +26,7 @@ export {
+   _overwrite as overwrite,
+   _normalize as normalize,
+   _trim as trim,
++  _collapseWhitespace as collapseWhitespace,
+   _toLowerCase as toLowerCase,
+   _toUpperCase as toUpperCase,
+   _slugify as slugify,
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df6..e6289d33 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -373,6 +373,8 @@ export interface _ZodString<T extends core.$ZodStringInternals<unknown> = core.$
+   toLowerCase(): this;
+   toUpperCase(): this;
+   slugify(): this;
++  /** Trims the string and collapses each run of whitespace to one space (or keeps line breaks with `preserveNewlines`). */
++  collapseWhitespace(params?: core.$ZodCollapseWhitespaceParams): this;
+ }
+ 
+ /** @internal */
+@@ -435,6 +437,9 @@ export const _ZodString: core.$constructor<_ZodString> = /*@__PURE__*/ core.$con
+     slugify() {
+       return this.check(checks.slugify());
+     },
++    collapseWhitespace(params) {
++      return this.check(checks.collapseWhitespace(params));
++    },
+   }
+ );
+ 
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 48c26d45..49b1bfaf 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -1174,6 +1174,16 @@ export function _toLowerCase(): checks.$ZodCheckOverwrite<string> {
+ export function _toUpperCase(): checks.$ZodCheckOverwrite<string> {
+   return _overwrite((input) => input.toUpperCase());
+ }
++// collapseWhitespace
++export interface $ZodCollapseWhitespaceParams {
++  /** Keep line breaks: one break stays "\n", two or more become "\n\n". Defaults to false. */
++  preserveNewlines?: boolean | undefined;
++}
++// @__NO_SIDE_EFFECTS__
++export function _collapseWhitespace(params?: $ZodCollapseWhitespaceParams): checks.$ZodCheckOverwrite<string> {
++  const preserveNewlines = params?.preserveNewlines === true;
++  return _overwrite((input) => util.collapseWhitespace(input, preserveNewlines));
++}
+ // slugify
+ // @__NO_SIDE_EFFECTS__
+ export function _slugify(): checks.$ZodCheckOverwrite<string> {
+diff --git a/packages/zod/src/v4/core/util.ts b/packages/zod/src/v4/core/util.ts
+index 747494ab..8b1b8a21 100644
+--- a/packages/zod/src/v4/core/util.ts
++++ b/packages/zod/src/v4/core/util.ts
+@@ -384,6 +384,21 @@ export function esc(str: string): string {
+   return JSON.stringify(str);
+ }
+ 
++/**
++ * Trims the string and turns every run of whitespace into one space. With `preserveNewlines`, line
++ * endings are first normalised to "\n", a run holding one line break becomes "\n" and a run holding two
++ * or more becomes "\n\n", so paragraphs survive.
++ */
++export function collapseWhitespace(input: string, preserveNewlines = false): string {
++  const trimmed = input.trim();
++  if (!preserveNewlines) return trimmed.replace(/\s+/g, " ");
++  return trimmed.replace(/\r\n?/g, "\n").replace(/\s+/g, (run) => {
++    let breaks = 0;
++    for (const char of run) if (char !== "\n") breaks++;
++    return breaks === 0 ? " " : breaks === 1 ? "\n" : "\n\n";
++  });
++}
++
+ export function slugify(input: string): string {
+   return input
+     .toLowerCase()
+diff --git a/packages/zod/src/v4/mini/checks.ts b/packages/zod/src/v4/mini/checks.ts
+index a0353f75..5ca71b67 100644
+--- a/packages/zod/src/v4/mini/checks.ts
++++ b/packages/zod/src/v4/mini/checks.ts
+@@ -28,6 +28,7 @@ export {
+   _overwrite as overwrite,
+   _normalize as normalize,
+   _trim as trim,
++  _collapseWhitespace as collapseWhitespace,
+   _toLowerCase as toLowerCase,
+   _toUpperCase as toUpperCase,
+ } from "../core/index.js";

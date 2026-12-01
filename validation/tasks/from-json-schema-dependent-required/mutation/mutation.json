@@ -1,0 +1,145 @@
+{
+  "task": "from-json-schema-dependent-required",
+  "mutants": 12,
+  "killed": 9,
+  "score": 0.75,
+  "survivors": [
+    {
+      "index": 2,
+      "operator": "continue-to-break",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "if (Object.prototype.hasOwnProperty.call(value, dependency)) continue;",
+      "mutated": "if (Object.prototype.hasOwnProperty.call(value, dependency)) break;",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 3,
+      "operator": "true-to-false",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "continue: true,",
+      "mutated": "continue: false,",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 7,
+      "operator": "and-to-or",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "Object.values(value).every((deps) => Array.isArray(deps) && deps.every((dep) => typeof dep === \"string\"));",
+      "mutated": "Object.values(value).every((deps) => Array.isArray(deps) || deps.every((dep) => typeof dep === \"string\"));",
+      "status": "survived",
+      "failing_tests": 0
+    }
+  ],
+  "all": [
+    {
+      "index": 0,
+      "operator": "flip-equality",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "if (typeof value !== \"object\" || value === null || Array.isArray(value)) return;",
+      "mutated": "if (typeof value !== \"object\" || value !== null || Array.isArray(value)) return;",
+      "status": "killed",
+      "failing_tests": 16
+    },
+    {
+      "index": 1,
+      "operator": "drop-negation",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "if (!Object.prototype.hasOwnProperty.call(value, property)) continue;",
+      "mutated": "if (Object.prototype.hasOwnProperty.call(value, property)) continue;",
+      "status": "killed",
+      "failing_tests": 16
+    },
+    {
+      "index": 2,
+      "operator": "continue-to-break",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "if (Object.prototype.hasOwnProperty.call(value, dependency)) continue;",
+      "mutated": "if (Object.prototype.hasOwnProperty.call(value, dependency)) break;",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 3,
+      "operator": "true-to-false",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "continue: true,",
+      "mutated": "continue: false,",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 4,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "return guard.pipe(schema);",
+      "mutated": "return undefined as any;",
+      "status": "killed",
+      "failing_tests": 26
+    },
+    {
+      "index": 5,
+      "operator": "flip-equality",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "typeof value === \"object\" &&",
+      "mutated": "typeof value !== \"object\" &&",
+      "status": "killed",
+      "failing_tests": 28
+    },
+    {
+      "index": 6,
+      "operator": "flip-inequality",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "value !== null &&",
+      "mutated": "value === null &&",
+      "status": "killed",
+      "failing_tests": 28
+    },
+    {
+      "index": 7,
+      "operator": "and-to-or",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "Object.values(value).every((deps) => Array.isArray(deps) && deps.every((dep) => typeof dep === \"string\"));",
+      "mutated": "Object.values(value).every((deps) => Array.isArray(deps) || deps.every((dep) => typeof dep === \"string\"));",
+      "status": "survived",
+      "failing_tests": 0
+    },
+    {
+      "index": 8,
+      "operator": "drop-negation",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "if (!valid) {",
+      "mutated": "if (valid) {",
+      "status": "killed",
+      "failing_tests": 28
+    },
+    {
+      "index": 9,
+      "operator": "empty-return",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "return value as Record<string, string[]>;",
+      "mutated": "return undefined as any;",
+      "status": "killed",
+      "failing_tests": 28
+    },
+    {
+      "index": 10,
+      "operator": "flip-inequality",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "if (schema.dependentSchemas !== undefined) {",
+      "mutated": "if (schema.dependentSchemas === undefined) {",
+      "status": "killed",
+      "failing_tests": 30
+    },
+    {
+      "index": 11,
+      "operator": "flip-inequality",
+      "file": "packages/zod/src/v4/classic/from-json-schema.ts",
+      "line": "if (schema.dependentRequired !== undefined) {",
+      "mutated": "if (schema.dependentRequired === undefined) {",
+      "status": "killed",
+      "failing_tests": 24
+    }
+  ]
+}

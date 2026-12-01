@@ -1,0 +1,45 @@
+{
+  "time": "2026-12-01T08:23:30Z",
+  "results": {
+    "array-unique-check": {
+      "status": "built",
+      "task": "tasks/array-unique-check",
+      "fail_to_pass": 57,
+      "pass_to_pass": 7847,
+      "non_discriminating": 0,
+      "seconds": 53.5
+    },
+    "enum-case-insensitive": {
+      "status": "built",
+      "task": "tasks/enum-case-insensitive",
+      "fail_to_pass": 48,
+      "pass_to_pass": 7847,
+      "non_discriminating": 3,
+      "seconds": 52.2
+    },
+    "from-json-schema-dependent-required": {
+      "status": "built",
+      "task": "tasks/from-json-schema-dependent-required",
+      "fail_to_pass": 30,
+      "pass_to_pass": 7847,
+      "non_discriminating": 18,
+      "seconds": 51.7
+    },
+    "semver-string-format": {
+      "status": "built",
+      "task": "tasks/semver-string-format",
+      "fail_to_pass": 95,
+      "pass_to_pass": 7847,
+      "non_discriminating": 1,
+      "seconds": 45.7
+    },
+    "string-collapse-whitespace": {
+      "status": "built",
+      "task": "tasks/string-collapse-whitespace",
+      "fail_to_pass": 51,
+      "pass_to_pass": 7847,
+      "non_discriminating": 0,
+      "seconds": 51.4
+    }
+  }
+}

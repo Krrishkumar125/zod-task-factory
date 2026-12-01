@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "fail_to_pass": 95,
+  "pass_to_pass": 7847,
+  "non_discriminating": [
+    "zod|typecheck|packages/zod/src/v4/classic/tests/semver-format.test.ts::fromJSONSchema maps format semver to the check"
+  ],
+  "feature_failing_after": [],
+  "broken_regressions": [],
+  "superseded": [],
+  "unhandled": []
+}

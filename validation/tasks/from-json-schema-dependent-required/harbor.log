@@ -1,0 +1,60 @@
+$ harbor run -p /workspace/innodata/repo/tasks/from-json-schema-dependent-required -a nop -k 1 -o /workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-required/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:58 0:00:00
+
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 58s
+Results written to 
+/workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-requi
+red/nop/2026-12-01__13-57-59/result.json
+Inspect results by running `harbor view 
+/workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-requi
+red/nop`
+Share results by running `harbor upload 
+/workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-requi
+red/nop/2026-12-01__13-57-59`
+
+
+[exit 0 in 62.0s]
+$ harbor run -p /workspace/innodata/repo/tasks/from-json-schema-dependent-required -a oracle -k 1 -o /workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-required/oracle --no-delete -y
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:57 0:00:00
+
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 57s
+Results written to 
+/workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-requi
+red/oracle/2026-12-01__13-59-01/result.json
+Inspect results by running `harbor view 
+/workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-requi
+red/oracle`
+Share results by running `harbor upload 
+/workspace/innodata/repo/validation/harbor-jobs/from-json-schema-dependent-requi
+red/oracle/2026-12-01__13-59-01`
+
+
+[exit 0 in 61.8s]

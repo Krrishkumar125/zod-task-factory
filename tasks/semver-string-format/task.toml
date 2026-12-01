@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = []
+
+[metadata]
+task_id = "semver-string-format"
+title = "Add a SemVer 2.0.0 string format"
+category = "string-format"
+subsystem = "string formats and JSON Schema interop"
+difficulty = "medium"
+task_type = "feature"
+repository = "colinhacks/zod"
+repository_url = "https://github.com/colinhacks/zod.git"
+base_ref = "v4.5.4"
+base_commit = "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653"
+license = "MIT"
+language = "TypeScript"
+test_runner = "vitest"
+public_api = ["z.semver", "ZodString.semver", "zod/mini semver", "ZodSemVer"]
+tags = ["string-format", "regex", "json-schema", "zod-mini", "compiled-parser"]
+fail_to_pass_count = 95
+pass_to_pass_count = 7847
+generated_by = "taskfactory 0.1.0"
+blueprint_source = "catalog"
+blueprint_sha256 = "859335c1abce0c239387bfa7abd7a8206a3edd73d1c5145066136c2955cb780c"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1800.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

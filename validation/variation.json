@@ -1,0 +1,114 @@
+{
+  "pairs": [
+    {
+      "a": "array-unique-check",
+      "b": "enum-case-insensitive",
+      "similarity": 0.0759,
+      "shared_files": [
+        "packages/zod/src/v4/classic/schemas.ts"
+      ],
+      "same_category": false
+    },
+    {
+      "a": "array-unique-check",
+      "b": "from-json-schema-dependent-required",
+      "similarity": 0.025,
+      "shared_files": [],
+      "same_category": false
+    },
+    {
+      "a": "array-unique-check",
+      "b": "semver-string-format",
+      "similarity": 0.1167,
+      "shared_files": [
+        "packages/zod/src/v4/classic/schemas.ts",
+        "packages/zod/src/v4/core/api.ts",
+        "packages/zod/src/v4/core/checks.ts"
+      ],
+      "same_category": false
+    },
+    {
+      "a": "array-unique-check",
+      "b": "string-collapse-whitespace",
+      "similarity": 0.2542,
+      "shared_files": [
+        "packages/zod/src/v4/classic/checks.ts",
+        "packages/zod/src/v4/classic/schemas.ts",
+        "packages/zod/src/v4/core/api.ts",
+        "packages/zod/src/v4/mini/checks.ts"
+      ],
+      "same_category": false
+    },
+    {
+      "a": "enum-case-insensitive",
+      "b": "from-json-schema-dependent-required",
+      "similarity": 0.0139,
+      "shared_files": [],
+      "same_category": false
+    },
+    {
+      "a": "enum-case-insensitive",
+      "b": "semver-string-format",
+      "similarity": 0.1091,
+      "shared_files": [
+        "packages/zod/src/v4/classic/schemas.ts",
+        "packages/zod/src/v4/core/compile.ts",
+        "packages/zod/src/v4/core/schemas.ts"
+      ],
+      "same_category": false
+    },
+    {
+      "a": "enum-case-insensitive",
+      "b": "string-collapse-whitespace",
+      "similarity": 0.1125,
+      "shared_files": [
+        "packages/zod/src/v4/classic/schemas.ts",
+        "packages/zod/src/v4/core/util.ts"
+      ],
+      "same_category": false
+    },
+    {
+      "a": "from-json-schema-dependent-required",
+      "b": "semver-string-format",
+      "similarity": 0.067,
+      "shared_files": [
+        "packages/zod/src/v4/classic/from-json-schema.ts"
+      ],
+      "same_category": false
+    },
+    {
+      "a": "from-json-schema-dependent-required",
+      "b": "string-collapse-whitespace",
+      "similarity": 0.0179,
+      "shared_files": [],
+      "same_category": false
+    },
+    {
+      "a": "semver-string-format",
+      "b": "string-collapse-whitespace",
+      "similarity": 0.1043,
+      "shared_files": [
+        "packages/zod/src/v4/classic/schemas.ts",
+        "packages/zod/src/v4/core/api.ts"
+      ],
+      "same_category": false
+    }
+  ],
+  "max_similarity": 0.2542,
+  "distinct_categories": 5,
+  "distinct_subsystems": 5,
+  "categories": {
+    "array-unique-check": "collection-check",
+    "enum-case-insensitive": "parse-semantics",
+    "from-json-schema-dependent-required": "interop-import",
+    "semver-string-format": "string-format",
+    "string-collapse-whitespace": "output-transform"
+  },
+  "subsystems": {
+    "array-unique-check": "array checks and issue reporting",
+    "enum-case-insensitive": "enum parsing, compiled parser and JSON Schema input mode",
+    "from-json-schema-dependent-required": "JSON Schema import (fromJSONSchema)",
+    "semver-string-format": "string formats and JSON Schema interop",
+    "string-collapse-whitespace": "string overwrite transforms"
+  }
+}

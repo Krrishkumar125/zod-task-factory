@@ -1,0 +1,8 @@
+{
+  "repository": "colinhacks/zod",
+  "base_ref": "v4.5.4",
+  "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+  "tests_at_base": 7847,
+  "pnpm": "10.12.1",
+  "time": "2026-12-01T08:02:57Z"
+}

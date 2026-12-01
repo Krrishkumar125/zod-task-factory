@@ -1,0 +1,135 @@
+[
+  {
+    "id": "string-format:semver",
+    "kind": "string-format",
+    "name": "semver",
+    "evidence": "packages/zod/src/v4/core/checks.ts:760",
+    "note": "31 formats exist; semver is not one of them"
+  },
+  {
+    "id": "string-format:slug",
+    "kind": "string-format",
+    "name": "slug",
+    "evidence": "packages/zod/src/v4/core/checks.ts:760",
+    "note": "31 formats exist; slug is not one of them"
+  },
+  {
+    "id": "string-format:hex_color",
+    "kind": "string-format",
+    "name": "hex_color",
+    "evidence": "packages/zod/src/v4/core/checks.ts:760",
+    "note": "31 formats exist; hex_color is not one of them"
+  },
+  {
+    "id": "string-format:isbn",
+    "kind": "string-format",
+    "name": "isbn",
+    "evidence": "packages/zod/src/v4/core/checks.ts:760",
+    "note": "31 formats exist; isbn is not one of them"
+  },
+  {
+    "id": "string-format:port",
+    "kind": "string-format",
+    "name": "port",
+    "evidence": "packages/zod/src/v4/core/checks.ts:760",
+    "note": "31 formats exist; port is not one of them"
+  },
+  {
+    "id": "string-format:cron",
+    "kind": "string-format",
+    "name": "cron",
+    "evidence": "packages/zod/src/v4/core/checks.ts:760",
+    "note": "31 formats exist; cron is not one of them"
+  },
+  {
+    "id": "string-format:mime_type",
+    "kind": "string-format",
+    "name": "mime_type",
+    "evidence": "packages/zod/src/v4/core/checks.ts:760",
+    "note": "31 formats exist; mime_type is not one of them"
+  },
+  {
+    "id": "json-schema-import:unevaluatedItems",
+    "kind": "json-schema-import",
+    "name": "unevaluatedItems",
+    "evidence": "packages/zod/src/v4/classic/from-json-schema.ts:209",
+    "note": "fromJSONSchema throws for unevaluatedItems"
+  },
+  {
+    "id": "json-schema-import:unevaluatedProperties",
+    "kind": "json-schema-import",
+    "name": "unevaluatedProperties",
+    "evidence": "packages/zod/src/v4/classic/from-json-schema.ts:212",
+    "note": "fromJSONSchema throws for unevaluatedProperties"
+  },
+  {
+    "id": "json-schema-import:dependentSchemas",
+    "kind": "json-schema-import",
+    "name": "dependentSchemas",
+    "evidence": "packages/zod/src/v4/classic/from-json-schema.ts:218",
+    "note": "fromJSONSchema throws for dependentSchemas"
+  },
+  {
+    "id": "json-schema-import:dependentRequired",
+    "kind": "json-schema-import",
+    "name": "dependentRequired",
+    "evidence": "packages/zod/src/v4/classic/from-json-schema.ts:218",
+    "note": "fromJSONSchema throws for dependentRequired"
+  },
+  {
+    "id": "array-check:unique",
+    "kind": "array-check",
+    "name": "unique",
+    "evidence": "packages/zod/src/v4/classic/schemas.ts:1464",
+    "note": "ZodArray has ['length', 'max', 'min', 'nonempty', 'unwrap']"
+  },
+  {
+    "id": "array-check:sorted",
+    "kind": "array-check",
+    "name": "sorted",
+    "evidence": "packages/zod/src/v4/classic/schemas.ts:1464",
+    "note": "ZodArray has ['length', 'max', 'min', 'nonempty', 'unwrap']"
+  },
+  {
+    "id": "array-check:contains",
+    "kind": "array-check",
+    "name": "contains",
+    "evidence": "packages/zod/src/v4/classic/schemas.ts:1464",
+    "note": "ZodArray has ['length', 'max', 'min', 'nonempty', 'unwrap']"
+  },
+  {
+    "id": "enum-option:caseInsensitive",
+    "kind": "enum-option",
+    "name": "caseInsensitive",
+    "evidence": "packages/zod/src/v4/classic/schemas.ts:2039",
+    "note": "ZodEnum has ['exclude', 'extract']"
+  },
+  {
+    "id": "enum-option:aliases",
+    "kind": "enum-option",
+    "name": "aliases",
+    "evidence": "packages/zod/src/v4/classic/schemas.ts:2039",
+    "note": "ZodEnum has ['exclude', 'extract']"
+  },
+  {
+    "id": "string-transform:collapseWhitespace",
+    "kind": "string-transform",
+    "name": "collapseWhitespace",
+    "evidence": "packages/zod/src/v4/core/api.ts:1164",
+    "note": "existing overwrite transforms: ['slugify', 'toLowerCase', 'toUpperCase', 'trim']"
+  },
+  {
+    "id": "string-transform:truncate",
+    "kind": "string-transform",
+    "name": "truncate",
+    "evidence": "packages/zod/src/v4/core/api.ts:1164",
+    "note": "existing overwrite transforms: ['slugify', 'toLowerCase', 'toUpperCase', 'trim']"
+  },
+  {
+    "id": "string-transform:stripControlChars",
+    "kind": "string-transform",
+    "name": "stripControlChars",
+    "evidence": "packages/zod/src/v4/core/api.ts:1164",
+    "note": "existing overwrite transforms: ['slugify', 'toLowerCase', 'toUpperCase', 'trim']"
+  }
+]
